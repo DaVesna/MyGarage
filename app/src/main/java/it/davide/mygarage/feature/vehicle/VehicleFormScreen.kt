@@ -220,7 +220,7 @@ fun VehicleFormScreen(viewModel: VehicleFormViewModel = hiltViewModel()) {
     val s by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(s.done) {
         val id = s.savedId.takeIf { s.done } ?: return@LaunchedEffect
-        if (s.isNew) nav.replace(VehicleRoute(id, tab = if (s.addComponents) TAB_COMPONENTS else 0)) else nav.back()
+        if (s.isNew) nav.replace(VehicleRoute(id, tab = if (s.addComponents) TAB_COMPONENTS else 0)) else nav.close()
     }
     FormScaffold(
         title = stringResource(if (s.isNew) R.string.vehicle_new else R.string.vehicle_edit),

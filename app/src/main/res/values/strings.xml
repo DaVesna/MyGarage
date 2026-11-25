@@ -520,4 +520,100 @@
     <string name="value_missing">–</string>
     <string name="km_need_two">Servono almeno due letture km in date diverse.</string>
     <string name="period_partial">Periodo parziale</string>
+
+    <!-- Notifiche -->
+    <string name="channel_reminders">Scadenze</string>
+    <string name="channel_reminders_desc">Preavvisi di assicurazione, bollo, revisione e altri lavori.</string>
+    <string name="channel_km">Chilometri</string>
+    <string name="channel_km_desc">Richiesta periodica di aggiornare i km.</string>
+    <string name="channel_system">Sistema</string>
+    <string name="channel_system_desc">Notifica di prova.</string>
+    <string name="notif_reminder_title">%1$s, %2$s</string>
+    <string name="notif_done">Fatto</string>
+    <string name="notif_tomorrow">Domani</string>
+    <string name="notif_km_title">Aggiorna i km: %1$s</string>
+    <string name="notif_km_text">Ultimo dato: %1$s km il %2$s</string>
+    <string name="notif_km_text_none">Non ci sono ancora letture.</string>
+    <string name="notif_km_update">Aggiorna</string>
+    <string name="notif_km_stop">Non chiedere più</string>
+    <plurals name="notif_summary">
+        <item quantity="one">%1$d promemoria</item>
+        <item quantity="many">%1$d promemoria</item>
+        <item quantity="other">%1$d promemoria</item>
+    </plurals>
+    <string name="notif_test_title">Le notifiche funzionano</string>
+    <string name="notif_test_text">Questa è la notifica di prova di MyGarage.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_next">Avanti</string>
+    <string name="onboarding_later">Entra nel garage</string>
+    <string name="onboarding_welcome_title">Benvenuto in MyGarage</string>
+    <string name="onboarding_welcome_text">Registra cosa fai ai tuoi mezzi e non dimenticare cosa c’è da fare. Tutto resta sul telefono.</string>
+    <string name="onboarding_notifications_title">Ti avviso prima</string>
+    <string name="onboarding_notifications_text">Assicurazione, bollo e revisione: una notifica arriva qualche giorno prima. Serve il permesso per le notifiche.</string>
+    <string name="onboarding_notifications_allow">Consenti notifiche</string>
+    <string name="onboarding_notifications_ok">Notifiche consentite.</string>
+    <string name="onboarding_battery_title">Promemoria puntuali</string>
+    <string name="onboarding_battery_text">Il risparmio energetico può bloccare i promemoria. Escludi MyGarage dall’ottimizzazione della batteria: consuma pochissimo, lavora una volta al giorno.</string>
+    <string name="onboarding_battery_exclude">Escludi dall’ottimizzazione</string>
+    <string name="onboarding_battery_ok">MyGarage è escluso dall’ottimizzazione.</string>
+    <string name="onboarding_start_title">Da dove partiamo?</string>
+    <string name="onboarding_start_text">Aggiungi un mezzo, oppure recupera i dati da un altro telefono.</string>
+    <string name="onboarding_add_first">Aggiungi il primo mezzo</string>
+    <string name="onboarding_import">Importa un backup</string>
+    <string name="open_settings">Apri le impostazioni</string>
+
+    <!-- Affidabilità notifiche -->
+    <string name="reliability_title">Affidabilità notifiche</string>
+    <string name="reliability_hint">Permessi, batteria e notifica di prova</string>
+    <string name="reliability_notifications">Permesso per le notifiche</string>
+    <string name="reliability_alarms">Allarmi all’orario esatto</string>
+    <string name="reliability_battery">Esclusione dall’ottimizzazione batteria</string>
+    <string name="reliability_ok">A posto</string>
+    <string name="reliability_missing">Non concesso</string>
+    <string name="reliability_battery_no">Non attiva: i promemoria possono arrivare tardi o non arrivare</string>
+    <string name="reliability_battery_ask">Escludi dall’ottimizzazione</string>
+    <string name="reliability_oneplus">Sui telefoni OnePlus apri anche Impostazioni, Batteria, Ottimizzazione batteria, scegli MyGarage e imposta «Non ottimizzare». Altrimenti il sistema può bloccare i promemoria.</string>
+    <string name="reliability_test">Invia notifica di prova</string>
+    <string name="reliability_test_sent">Notifica di prova inviata</string>
+    <string name="reliability_test_denied">Consenti prima le notifiche.</string>
+
+    <!-- Impostazioni -->
+    <string name="settings_appearance">Aspetto</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="style_sober">Sobrio</string>
+    <string name="style_sport">Sportivo</string>
+    <string name="settings_notifications">Notifiche</string>
+    <string name="settings_notifications_denied">Le notifiche non sono consentite: i promemoria non possono arrivare.</string>
+    <string name="settings_time">Orario delle notifiche</string>
+    <string name="settings_offsets">Preavvisi predefiniti</string>
+    <string name="settings_for_new">Vale per le nuove scadenze.</string>
+    <string name="settings_km">Chilometri</string>
+    <string name="settings_ask_km">Richiesta periodica dei km</string>
+    <string name="settings_ask_km_hint">Una notifica quando l’ultima lettura è vecchia.</string>
+    <string name="settings_ask_km_muted">Richiesta disattivata</string>
+    <string name="settings_ask_km_enable">Riattiva</string>
+    <plurals name="settings_every_days">
+        <item quantity="one">Ogni %1$d giorno</item>
+        <item quantity="many">Ogni %1$d giorni</item>
+        <item quantity="other">Ogni %1$d giorni</item>
+    </plurals>
+    <string name="settings_threshold">Soglia «vicina»</string>
+    <string name="settings_threshold_hint">Una scadenza a km è vicina quando mancano %1$s km o meno.</string>
+    <string name="settings_consumption">Consumi</string>
+    <string name="settings_consumption_unit">Unità di visualizzazione</string>
+    <string name="unit_km_l">km/l</string>
+    <string name="unit_l_100km">l/100 km</string>
+    <string name="settings_data">Dati</string>
+    <string name="settings_backup">Backup e trasloco</string>
+    <string name="backup_last_export">Ultimo export: %1$s</string>
+    <string name="backup_never">Nessun export ancora</string>
+    <string name="settings_info">Info</string>
+    <string name="settings_version">Versione %1$s</string>
+    <string name="licenses_title">Licenze open source</string>
+    <string name="license_apache">Apache License 2.0</string>
+    <string name="license_ofl">SIL Open Font License 1.1</string>
+    <string name="license_read">Leggi la licenza</string>
 </resources>

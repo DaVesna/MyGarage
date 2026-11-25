@@ -170,7 +170,7 @@ fun ComponentFormScreen(viewModel: ComponentFormViewModel = hiltViewModel()) {
     val nav = LocalAppNav.current
     val s by viewModel.state.collectAsStateWithLifecycle()
     var dialog by rememberSaveable { mutableStateOf("") }
-    LaunchedEffect(s.done) { if (s.done) nav.back() }
+    LaunchedEffect(s.done) { if (s.done) nav.close() }
     FormScaffold(
         title = stringResource(if (s.existing == null) R.string.component_add else R.string.component_edit),
         saveLabel = stringResource(R.string.component_save),

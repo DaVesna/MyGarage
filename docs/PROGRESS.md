@@ -41,3 +41,9 @@ Per prendere foto e PDF l'app non chiede permessi: apre il selettore di sistema,
 ### Per Davide: M5
 
 Una "scadenza" è una riga con stato ATTIVA; quando la completi non si modifica, si chiude e ne nasce un'altra. Le due condividono un `series_id`, così l'app sa che sono la stessa ricorrenza e può tornare indietro se cancelli l'intervento. Le regole di calcolo stanno in classi senza Android dentro, provate con test veloci come faresti con PHPUnit.
+
+- **M6 fatta.** Canali, allarme esatto, worker, registro, azioni, raggruppamento, onboarding, "Affidabilità notifiche", impostazioni complete. Provato sull'emulatore con data e ora spostate: preavvisi nel giorno giusto e una volta sola, recupero di un giorno saltato, "Domani", "Non chiedere più", "Fatto", riprogrammazione dopo il riavvio, worker a processo ucciso.
+
+### Per Davide: M6
+
+Android non lascia girare un programma in sottofondo come un cron. L'app chiede al sistema una sveglia esatta (AlarmManager) alle 9:00: il sistema sveglia il processo per pochi secondi, l'app controlla e torna a dormire. Un secondo meccanismo (WorkManager) fa da riserva. Una tabella segna cosa è già partito, così due sveglie non danno due avvisi.

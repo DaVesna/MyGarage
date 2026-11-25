@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -44,7 +43,6 @@ import it.davide.mygarage.R
 import it.davide.mygarage.core.common.AppMessages
 import it.davide.mygarage.core.designsystem.AppIcon
 import it.davide.mygarage.core.navigation.*
-import it.davide.mygarage.core.settings.AppSettings
 import it.davide.mygarage.feature.calendar.CalendarScreen
 import it.davide.mygarage.feature.catalog.CustomTypesScreen
 import it.davide.mygarage.feature.component.ComponentCompareScreen
@@ -53,8 +51,11 @@ import it.davide.mygarage.feature.event.AttachmentScreen
 import it.davide.mygarage.feature.event.EventFormScreen
 import it.davide.mygarage.feature.event.EventScreen
 import it.davide.mygarage.feature.garage.GarageScreen
+import it.davide.mygarage.feature.onboarding.OnboardingScreen
 import it.davide.mygarage.feature.reminder.ReminderFormScreen
 import it.davide.mygarage.feature.reminder.ReminderScreen
+import it.davide.mygarage.feature.settings.LicensesScreen
+import it.davide.mygarage.feature.settings.ReliabilityScreen
 import it.davide.mygarage.feature.settings.SettingsScreen
 import it.davide.mygarage.feature.stats.StatsScreen
 import it.davide.mygarage.feature.vehicle.ReadingsScreen
@@ -80,9 +81,22 @@ private val topLevels = listOf(
 class RootViewModel @Inject constructor(val messages: AppMessages) : ViewModel()
 
 @Composable
-fun MyGarageRoot(settings: AppSettings, viewModel: RootViewModel = hiltViewModel()) {
+fun MyGarageRoot(
+    onboardingDone: Boolean,
+    pendingRoute: Any?,
+    onPendingConsumed: () -> Unit,
+    viewModel: RootViewModel = hiltViewModel(),
+) {
     val nav = rememberNavController()
     val appNav = remember(nav) { AppNav(nav) }
+    // La destinazione iniziale si decide una volta sola: finire l'onboarding non deve ricreare il grafo.
+    val start: Any = remember { if (onboardingDone) GarageRoute else OnboardingRoute }
+    LaunchedEffect(pendingRoute) {
+        if (pendingRoute != null && onboardingDone) {
+            appNav.deepLink(pendingRoute)
+            onPendingConsumed()
+        }
+    }
     val entry by nav.currentBackStackEntryAsState()
     val current = topLevels.firstOrNull { top -> entry?.destination?.hasRoute(top.route::class) == true }
     val snackbar = remember { SnackbarHostState() }
@@ -103,10 +117,23 @@ fun MyGarageRoot(settings: AppSettings, viewModel: RootViewModel = hiltViewModel
             CompositionLocalProvider(LocalAppNav provides appNav) {
                 NavHost(
                     nav,
-                    startDestination = GarageRoute,
+                    startDestination = start,
                     enterTransition = { fadeIn(tween(180)) },
                     exitTransition = { fadeOut(tween(120)) },
                 ) {
+                    composable<OnboardingRoute> {
+                        OnboardingScreen(
+                            onAddVehicle = {
+                                appNav.toGarage()
+                                appNav.go(VehicleFormRoute())
+                            },
+                            onImport = {
+                                appNav.toGarage()
+                                appNav.go(BackupRoute)
+                            },
+                            onLater = appNav::toGarage,
+                        )
+                    }
                     composable<GarageRoute> { GarageScreen() }
                     composable<CalendarRoute> { CalendarScreen() }
                     composable<StatsRoute> { StatsScreen() }
@@ -124,6 +151,8 @@ fun MyGarageRoot(settings: AppSettings, viewModel: RootViewModel = hiltViewModel
                     composable<ComponentFormRoute> { ComponentFormScreen() }
                     composable<ComponentCompareRoute> { ComponentCompareScreen() }
                     composable<BackupRoute> { Pending() }
+                    composable<ReliabilityRoute> { ReliabilityScreen() }
+                    composable<LicensesRoute> { LicensesScreen() }
                 }
             }
             SnackbarHost(
@@ -139,7 +168,7 @@ fun MyGarageRoot(settings: AppSettings, viewModel: RootViewModel = hiltViewModel
                         selected = selected,
                         onClick = {
                             nav.navigate(top.route) {
-                                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                popUpTo<GarageRoute> { saveState = true }
                                 launchSingleTop = true
                                 restoreState = true
                             }

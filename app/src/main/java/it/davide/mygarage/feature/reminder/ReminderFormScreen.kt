@@ -300,7 +300,7 @@ fun ReminderFormScreen(viewModel: ReminderFormViewModel = hiltViewModel()) {
     val s by viewModel.state.collectAsStateWithLifecycle()
     val types by viewModel.types.collectAsStateWithLifecycle()
     var picking by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(s.done) { if (s.done) nav.back() }
+    LaunchedEffect(s.done) { if (s.done) nav.close() }
     FormScaffold(
         title = stringResource(if (s.isNew) R.string.reminder_new else R.string.reminder_edit),
         saveLabel = stringResource(if (s.isNew) R.string.reminder_add else R.string.reminder_save),

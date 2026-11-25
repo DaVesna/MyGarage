@@ -32,3 +32,6 @@ Formato: data, contesto, scelta, motivo.
 - **2026-11-25 · Limiti proposti.** In Tagliando e Personalizzata, scrivendo l'intervallo si propone il primo limite da oggi e dall'ultimo km noto, finché non lo si modifica.
 - **2026-11-25 · "Data o km".** Basta uno dei due limiti per salvare; si può usare la scadenza anche conoscendone uno solo.
 - **2026-11-25 · Scadenze annullate.** Lo stato `ANNULLATA` si imposta dal menu della scadenza, e da lì si riattiva.
+- **2026-11-25 · Registro prima della notifica.** Le chiavi si scrivono prima di mostrare la notifica: in caso di errore è meglio un avviso in meno che lo stesso avviso due volte. Senza permesso non si scrive nulla, così gli avvisi ripartono quando lo si concede.
+- **2026-11-25 · Worker un'ora dopo l'allarme.** Il WorkManager da 24 h parte sfasato di un'ora: se l'allarme ha funzionato, il registro lo rende innocuo.
+- **2026-11-25 · Ora del controllo.** Ogni controllo prima dell'orario scelto non notifica nulla, nemmeno dopo un riavvio notturno.

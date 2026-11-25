@@ -119,16 +119,16 @@ Spunta i task man mano. Ogni milestone ha criteri di accettazione da verificare 
 
 ## M6 · Notifiche
 
-- [ ] Canali di notifica e richiesta del permesso nell'onboarding, con spiegazione.
-- [ ] Scheduler giornaliero (SPEC §8):
+- [x] Canali di notifica e richiesta del permesso nell'onboarding, con spiegazione.
+- [x] Scheduler giornaliero (SPEC §8):
   - AlarmManager, più WorkManager come rete di sicurezza;
   - riprogrammazione dopo riavvio, aggiornamento e cambio dell'ora;
   - registro anti-duplicati.
-- [ ] Preavvisi configurabili, ripetizione dopo la scadenza, azioni "Fatto" e "Domani", raggruppamento.
-- [ ] Richiesta periodica dei km con le azioni "Aggiorna" e "Non chiedere più"; riattivazione dal mezzo e dalle Impostazioni.
-- [ ] Nessuna notifica per i mezzi archiviati.
-- [ ] Impostazioni → "Affidabilità notifiche": stato dei permessi, collegamento all'ottimizzazione batteria, notifica di prova.
-- [ ] Onboarding al primo avvio (SPEC §2).
+- [x] Preavvisi configurabili, ripetizione dopo la scadenza, azioni "Fatto" e "Domani", raggruppamento.
+- [x] Richiesta periodica dei km con le azioni "Aggiorna" e "Non chiedere più"; riattivazione dal mezzo e dalle Impostazioni.
+- [x] Nessuna notifica per i mezzi archiviati.
+- [x] Impostazioni → "Affidabilità notifiche": stato dei permessi, collegamento all'ottimizzazione batteria, notifica di prova.
+- [x] Onboarding al primo avvio (SPEC §2).
 
 **Criteri:**
 - Sull'emulatore (con `adb root`, cambiando data e ora) i preavvisi arrivano nel giorno giusto e una sola volta.

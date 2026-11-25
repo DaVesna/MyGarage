@@ -21,6 +21,14 @@ class AppNav(private val controller: NavController) {
         }
     }
 
+    /** Chiude un form già salvato: non dipende dallo stato della schermata, quindi non può restare aperto. */
+    fun close() {
+        controller.popBackStack()
+    }
+
+    /** Apre la schermata chiesta da una notifica, con il Garage sotto. */
+    fun deepLink(route: Any) = controller.navigate(route) { popUpTo<GarageRoute>() }
+
     /** Torna al Garage svuotando la cronologia, per esempio dopo aver eliminato un mezzo. */
     fun toGarage() {
         controller.navigate(GarageRoute) {

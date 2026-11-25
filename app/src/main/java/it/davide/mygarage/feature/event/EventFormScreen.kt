@@ -77,7 +77,7 @@ fun EventFormScreen(viewModel: EventFormViewModel = hiltViewModel()) {
     var picking by rememberSaveable { mutableStateOf(false) }
     var editingKey by rememberSaveable { mutableStateOf<Long?>(null) }
 
-    LaunchedEffect(s.done) { if (s.done) nav.back() }
+    LaunchedEffect(s.done) { if (s.done) nav.close() }
     LaunchedEffect(queue, editingKey, picking) {
         if (editingKey == null && !picking) {
             queue.firstOrNull()?.let {
