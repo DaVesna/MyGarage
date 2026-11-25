@@ -188,17 +188,17 @@ Spunta i task man mano. Ogni milestone ha criteri di accettazione da verificare 
 
 ## M12 · Release 1.0.0
 
-- [ ] Keystore e firma come da CLAUDE.md.
-- [ ] Build release con R8 e smoke test completo sull'emulatore: creazione di un mezzo, evento con allegato, componente, scadenza con notifica, rifornimento, statistiche, export e import.
-- [ ] `dist/MyGarage-v1.0.0.apk`.
-- [ ] `dist/LEGGIMI.txt` per Davide, semplice e pratico, che spiega:
+- [x] Keystore e firma come da CLAUDE.md.
+- [x] Build release con R8 e smoke test completo sull'emulatore: creazione di un mezzo, evento con allegato, componente, scadenza con notifica, rifornimento, statistiche, export e import.
+- [x] `dist/MyGarage-v1.0.0.apk`.
+- [x] `dist/LEGGIMI.txt` per Davide, semplice e pratico, che spiega:
   - come installare l'APK dal telefono (consentire l'installazione da origini sconosciute);
   - come installarlo via cavo con `adb install` se l'installazione diretta venisse bloccata;
   - come escludere MyGarage dall'ottimizzazione batteria su OnePlus/OxygenOS, e perché;
   - dove sono il keystore e le password, e perché farne una copia: senza, i futuri aggiornamenti non si installano sopra l'app esistente (in ambiente B, anche come copiarli fuori dalla VM);
   - come fare il backup e il trasloco su un telefono nuovo.
-- [ ] Tag git `v1.0.0`.
-- [ ] Riepilogo finale a Davide.
+- [x] Tag git `v1.0.0`.
+- [x] Riepilogo finale a Davide.
 
 ## Backlog (dopo la v1: non implementare ora)
 

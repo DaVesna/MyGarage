@@ -65,3 +65,15 @@ L'app non vede le cartelle del telefono: per salvare il backup apre il selettore
 ### Per Davide: M11
 
 Su Android l'utente può ingrandire il testo di sistema fino al doppio: le misure dei caratteri sono in `sp`, che seguono quella scelta, mentre gli spazi sono in `dp`, che non cambiano. Per questo ogni schermata è stata provata anche al 200%. I colori sono controllati da un test: se un domani ne cambi uno e il contrasto scende sotto la soglia, la build se ne accorge.
+
+- **M12 fatta.** Keystore in `%USERPROFILE%\.mygarage\`, password in `keystore.properties` (escluso da git), R8 attivo, APK da 4,8 MB in `dist/`. Smoke test sulla build **release**: mezzo, intervento con PDF, foto da galleria e da fotocamera, componente, scadenza con notifica alle 9:00, rifornimenti e consumo, statistiche, export, cancellazione dei dati dell'app e import con i 3 allegati. Con 500 interventi: 14% di frame lenti, contro il 71% delle Impostazioni di sistema sullo stesso emulatore con GPU software.
+
+### Non provato
+
+- Telefoni veri (OnePlus Nord 4 e LineageOS): tutto è stato provato sull'emulatore API 36.1 Google APIs.
+- L'effetto del risparmio energetico di OxygenOS sui promemoria.
+- TalkBack in uso reale: le descrizioni ci sono e sono state lette dall'albero di accessibilità, ma non ascoltate.
+
+### Per Davide: M12
+
+R8 è il "minificatore" di Android: toglie il codice e le risorse che nessuno usa e accorcia i nomi. La firma è come un certificato autofirmato: non dice chi sei a Google, ma dimostra al telefono che l'aggiornamento arriva da chi ha fatto la prima versione. Per questo il keystore va conservato.

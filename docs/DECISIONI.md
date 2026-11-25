@@ -48,3 +48,5 @@ Formato: data, contesto, scelta, motivo.
 - **2026-11-25 · Superfici dello stile Sportivo.** Alcune superfici derivate sono state schiarite (tema chiaro) o scurite (tema scuro): il rosso d'errore e il rosso primario, usati come testo nei dialog, erano sotto 4,5:1. Un test controlla contrasto AA e distinguibilità delle serie dei grafici anche con daltonismo.
 - **2026-11-25 · Testo molto grande.** Le quattro voci della barra in basso crescono fino a 1,15: oltre si taglierebbero. Sopra 1,5 il Garage passa a una colonna.
 - **2026-11-25 · Anteprime Compose.** Le `@Preview` dei componenti nelle quattro combinazioni stanno in `src/debug/.../Previews.kt`: non finiscono nell'APK.
+- **2026-11-25 · Permessi della release.** Oltre a quelli della SPEC, WorkManager aggiunge `ACCESS_NETWORK_STATE`, `WAKE_LOCK` e `FOREGROUND_SERVICE`. Nessuno dà accesso a internet: `INTERNET` non c'è.
+- **2026-11-25 · Firma v2.** Con `minSdk` 33 basta lo schema v2, che è quello applicato dalla build.
