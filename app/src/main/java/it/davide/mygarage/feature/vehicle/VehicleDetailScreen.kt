@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -74,12 +73,16 @@ import it.davide.mygarage.core.designsystem.parseHexColor
 import it.davide.mygarage.core.model.AppStyle
 import it.davide.mygarage.core.navigation.AppNav
 import it.davide.mygarage.core.navigation.BackupRoute
+import it.davide.mygarage.core.navigation.ComponentCompareRoute
+import it.davide.mygarage.core.navigation.ComponentFormRoute
 import it.davide.mygarage.core.navigation.EventFormRoute
+import it.davide.mygarage.core.navigation.EventRoute
 import it.davide.mygarage.core.navigation.LocalAppNav
 import it.davide.mygarage.core.navigation.ReadingsRoute
 import it.davide.mygarage.core.navigation.RefuelFormRoute
 import it.davide.mygarage.core.navigation.ReminderFormRoute
 import it.davide.mygarage.core.navigation.VehicleFormRoute
+import it.davide.mygarage.feature.component.componentsTab
 
 private val tabs = listOf(
     R.string.vehicle_tab_overview, R.string.vehicle_tab_history, R.string.vehicle_tab_reminders,
@@ -94,6 +97,7 @@ fun VehicleDetailScreen(viewModel: VehicleDetailViewModel = hiltViewModel()) {
     var tab by rememberSaveable { mutableIntStateOf(viewModel.initialTab) }
     var kmDialog by rememberSaveable { mutableStateOf(viewModel.openKmDialog) }
     var fabOpen by rememberSaveable { mutableStateOf(false) }
+    var filter by remember { mutableStateOf(HistoryFilter()) }
     val list = rememberLazyListState()
     val s = state
 
@@ -111,6 +115,9 @@ fun VehicleDetailScreen(viewModel: VehicleDetailViewModel = hiltViewModel()) {
             },
         ) { padding ->
             if (s == null) return@Scaffold
+            val entries = remember(s.events, s.refuels, s.types, filter) {
+                HistoryFilters.entries(s.events, s.refuels, s.types, filter)
+            }
             LazyColumn(
                 state = list,
                 modifier = Modifier.fillMaxSize().padding(top = padding.calculateTopPadding()),
@@ -134,7 +141,22 @@ fun VehicleDetailScreen(viewModel: VehicleDetailViewModel = hiltViewModel()) {
                         }
                     }
                 }
-                tabContent(tab)
+                when (tab) {
+                    TAB_HISTORY -> historyTab(
+                        s, filter, entries, { filter = it },
+                        onEvent = { nav.go(EventRoute(it)) },
+                        onRefuel = { nav.go(RefuelFormRoute(s.vehicle.id, it)) },
+                    )
+                    TAB_OVERVIEW -> item { EmptyState(R.drawable.ic_event, stringResource(R.string.overview_empty)) }
+                    TAB_REMINDERS -> item { EmptyState(R.drawable.ic_event, stringResource(R.string.reminders_empty)) }
+                    TAB_COMPONENTS -> componentsTab(
+                        s,
+                        onOpen = { nav.go(ComponentFormRoute(s.vehicle.id, it)) },
+                        onAdd = { k, sl -> nav.go(ComponentFormRoute(s.vehicle.id, kind = k.name, slot = sl.name)) },
+                        onCompare = { k, sl -> nav.go(ComponentCompareRoute(s.vehicle.id, k.name, sl.name)) },
+                    )
+                    else -> item { EmptyState(R.drawable.ic_local_gas_station, stringResource(R.string.fuel_empty)) }
+                }
             }
         }
         if (s != null) {
@@ -152,17 +174,6 @@ fun VehicleDetailScreen(viewModel: VehicleDetailViewModel = hiltViewModel()) {
     if (kmDialog) KmReadingDialog(viewModel.id, null, { kmDialog = false })
 }
 
-private fun LazyListScope.tabContent(tab: Int) {
-    item {
-        when (tab) {
-            TAB_OVERVIEW -> EmptyState(R.drawable.ic_event, stringResource(R.string.overview_empty))
-            TAB_HISTORY -> EmptyState(R.drawable.ic_build, stringResource(R.string.history_empty))
-            TAB_REMINDERS -> EmptyState(R.drawable.ic_event, stringResource(R.string.reminders_empty))
-            TAB_COMPONENTS -> EmptyState(R.drawable.ic_tire_repair, stringResource(R.string.components_empty))
-            else -> EmptyState(R.drawable.ic_local_gas_station, stringResource(R.string.fuel_empty))
-        }
-    }
-}
 
 @Composable
 private fun Header(s: VehicleDetailState, onKm: () -> Unit) {

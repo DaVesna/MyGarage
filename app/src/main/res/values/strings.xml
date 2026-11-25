@@ -233,7 +233,6 @@
     <string name="overview_empty">Qui vedrai scadenze, prossimi lavori e ultimi interventi. Comincia con il pulsante +.</string>
     <string name="history_empty">Qui troverai gli interventi su questo mezzo. Registra il primo con il pulsante +.</string>
     <string name="reminders_empty">Qui troverai assicurazione, bollo, revisione e lavori programmati. Aggiungi la prima scadenza con il pulsante +.</string>
-    <string name="components_empty">Qui vedrai quanto durano gomme, freni, batteria e gli altri componenti.</string>
     <string name="fuel_empty">Qui vedrai consumi e spesa. Registra il primo rifornimento con il pulsante +.</string>
 
     <!-- Stato delle scadenze -->
@@ -260,4 +259,177 @@
     <string name="km_exceeded">Superata di %1$s km</string>
     <string name="km_due_at">A %1$s km</string>
     <string name="due_missing">Data da inserire</string>
+
+    <!-- Interventi -->
+    <string name="event_new">Nuovo intervento</string>
+    <string name="event_edit">Modifica intervento</string>
+    <string name="event_detail">Intervento</string>
+    <string name="event_register">Registra intervento</string>
+    <string name="event_save">Salva intervento</string>
+    <string name="event_registered">Intervento registrato</string>
+    <string name="event_saved">Intervento salvato</string>
+    <string name="event_deleted">Intervento eliminato</string>
+    <string name="event_components_kept">Intervento salvato. I componenti sono rimasti come prima, perché dopo sono cambiati ancora.</string>
+    <string name="event_add_items">Cosa è stato fatto?</string>
+    <string name="event_add_more_items">Aggiungi altre voci</string>
+    <string name="event_items_error">Aggiungi almeno una voce: dice cosa è stato fatto.</string>
+    <string name="event_section_when">Quando</string>
+    <string name="event_section_cost">Costo e officina</string>
+    <string name="event_section_details">Dettagli</string>
+    <string name="event_section_attachments">Allegati</string>
+    <string name="event_km_error">Inserisci i km: servono per calcolare la durata dei componenti.</string>
+    <string name="event_km_optional">Facoltativi per le pratiche.</string>
+    <string name="event_total">Costo totale</string>
+    <string name="event_items_sum">Somma delle voci: %1$s</string>
+    <string name="event_workshop">Officina</string>
+    <string name="event_title">Titolo</string>
+    <string name="event_title_hint">Facoltativo, per esempio Tagliando 40.000.</string>
+    <string name="event_items">Voci</string>
+    <plurals name="event_and_others">
+        <item quantity="one">%1$s e un’altra voce</item>
+        <item quantity="many">%1$s e altre %2$d</item>
+        <item quantity="other">%1$s e altre %2$d</item>
+    </plurals>
+    <string name="event_delete_title">Eliminare l’intervento?</string>
+    <string name="event_delete_text">Verranno eliminati le voci, gli allegati e la lettura km collegata. Non si può annullare.</string>
+    <string name="event_delete_confirm">Elimina intervento</string>
+    <string name="event_delete_components_kept">I componenti resteranno come sono, perché dopo questo intervento sono cambiati ancora.</string>
+    <string name="event_delete_reopens">La scadenza chiusa con questo intervento tornerà attiva.</string>
+    <string name="event_delete_reminders_kept">La scadenza chiusa con questo intervento resterà completata, perché la successiva è già stata modificata.</string>
+    <string name="event_close_reminder_title">Chiudere la scadenza «%1$s»?</string>
+    <string name="event_close_reminder_text">L’intervento che hai registrato corrisponde a questa scadenza. Se è ricorrente, verrà creata la prossima.</string>
+    <string name="event_close_reminder_yes">Chiudi scadenza</string>
+    <string name="event_close_reminder_no">Lascia attiva</string>
+    <string name="inspection_offer_title">Creare la prossima revisione?</string>
+    <string name="inspection_offer_text">La revisione vale 2 anni: la scadenza cade l’ultimo giorno del mese.</string>
+    <string name="inspection_offer_yes">Crea scadenza</string>
+    <string name="inspection_offer_no">Non ora</string>
+    <string name="reminder_completed">Scadenza completata</string>
+    <string name="reminder_added">Scadenza aggiunta</string>
+    <string name="template_assicurazione">Assicurazione</string>
+    <string name="template_bollo">Bollo</string>
+    <string name="template_revisione">Revisione</string>
+    <string name="template_tagliando">Tagliando</string>
+    <string name="template_personalizzata">Personalizzata</string>
+
+    <!-- Voci -->
+    <string name="item_add_details">Aggiungi costo e ricambio</string>
+    <string name="item_remove">Togli %1$s</string>
+    <string name="item_part">Ricambio</string>
+    <string name="item_cost_section">Costo e quantità</string>
+    <string name="item_cost">Costo della voce</string>
+    <string name="item_quantity">Quantità</string>
+    <string name="item_unit">Unità</string>
+    <string name="item_done">Conferma voce</string>
+    <string name="item_mounts">Monta: %1$s</string>
+    <string name="part_brand">Marca</string>
+    <string name="part_model">Modello</string>
+    <string name="part_spec">Specifica</string>
+    <string name="part_spec_hint">Per esempio 10W-40 o 150/70 R18.</string>
+    <string name="component_new">Componente nuovo</string>
+    <string name="component_production">Informazioni di produzione</string>
+    <string name="component_production_hint">Per esempio DOT 2425.</string>
+    <string name="component_season">Stagione</string>
+    <string name="component_replaces">Sostituisce: %1$s</string>
+    <string name="component_old_set">Il treno vecchio</string>
+    <string name="component_old_storage">Va in deposito</string>
+    <string name="component_old_dismissed">Viene dismesso</string>
+    <string name="component_remounted_info">Con questa voce è stato rimontato un treno che era in deposito.</string>
+    <string name="seasonal_title">Quale treno monti?</string>
+    <string name="seasonal_new">Un treno nuovo</string>
+    <string name="seasonal_current_to_storage">Il treno montato adesso va in deposito: %1$s</string>
+
+    <!-- Ricerca interventi -->
+    <string name="picker_search">Cerca un intervento</string>
+    <string name="picker_recent">Usati di recente</string>
+    <string name="picker_categories">Categorie</string>
+    <string name="picker_add_custom">Aggiungi «%1$s» come nuovo intervento</string>
+    <string name="picker_category_title">In quale categoria va «%1$s»?</string>
+    <plurals name="picker_add_n">
+        <item quantity="one">Aggiungi %1$d voce</item>
+        <item quantity="many">Aggiungi %1$d voci</item>
+        <item quantity="other">Aggiungi %1$d voci</item>
+    </plurals>
+    <string name="expand">Espandi</string>
+    <string name="collapse">Comprimi</string>
+
+    <!-- Allegati -->
+    <string name="attach_camera">Scatta foto</string>
+    <string name="attach_gallery">Galleria</string>
+    <string name="attach_file">PDF o file</string>
+    <string name="attachment_photo_name">Foto</string>
+    <string name="attachment_file_name">Documento</string>
+    <string name="attachment_remove">Togli l’allegato %1$s</string>
+    <string name="attachment_error">Il file non si può leggere. Provane un altro.</string>
+    <string name="attachment_no_app">Nessuna app può aprire questo file. Installa un lettore PDF.</string>
+    <string name="has_attachments">Con allegati</string>
+
+    <!-- Storico -->
+    <string name="history_search">Cerca nello storico</string>
+    <string name="history_no_results">Nessun risultato. Cambia la ricerca o i filtri.</string>
+    <string name="filter_category">Categoria</string>
+    <string name="filter_year">Anno</string>
+    <string name="filter_execution">Chi l’ha fatto</string>
+    <string name="filter_refuels">Mostra rifornimenti</string>
+    <string name="filter_all">Tutti</string>
+    <string name="refuel_partial">non pieno</string>
+
+    <!-- Tipi personalizzati -->
+    <string name="custom_types_title">Interventi personalizzati</string>
+    <string name="custom_types_empty">Qui trovi gli interventi che aggiungi tu. Creane uno dalla ricerca, quando registri un intervento.</string>
+    <string name="custom_rename">Rinomina</string>
+    <string name="custom_hide">Nascondi dalla ricerca</string>
+    <string name="custom_show">Mostra nella ricerca</string>
+    <string name="custom_hidden">nascosto</string>
+    <string name="custom_saved">Intervento personalizzato salvato</string>
+    <string name="custom_deleted">Intervento personalizzato eliminato</string>
+    <string name="custom_in_use">Non si può eliminare: una scadenza lo usa. Puoi nasconderlo.</string>
+    <plurals name="custom_uses">
+        <item quantity="one">usato %1$d volta</item>
+        <item quantity="many">usato %1$d volte</item>
+        <item quantity="other">usato %1$d volte</item>
+    </plurals>
+    <string name="settings_catalog">Catalogo</string>
+
+    <!-- Scheda Componenti -->
+    <string name="components_mounted">Montati</string>
+    <string name="components_stored">In deposito</string>
+    <string name="components_dismissed">Dismessi</string>
+    <string name="components_hint">Tocca una posizione per registrare cosa è montato adesso. Le sostituzioni si aggiornano da sole quando registri un intervento.</string>
+    <string name="component_not_registered">Non registrato</string>
+    <string name="component_unnamed">Marca non indicata</string>
+    <string name="component_km_unknown">km iniziali sconosciuti</string>
+    <string name="component_until">fino al %1$s</string>
+    <string name="component_compare">Confronta</string>
+    <string name="component_compare_hint">I componenti dismessi, ordinati per km di durata.</string>
+    <string name="component_add">Componente montato</string>
+    <string name="component_edit">Modifica componente</string>
+    <string name="component_save">Salva componente</string>
+    <string name="component_saved">Componente salvato</string>
+    <string name="component_dismissed">Componente dismesso</string>
+    <string name="component_deleted">Componente eliminato</string>
+    <string name="component_mounted_section">Montaggio</string>
+    <string name="component_mounted_on">Montato il</string>
+    <string name="component_mounted_km">Km al montaggio</string>
+    <string name="component_mounted_km_hint">Facoltativi: senza, la durata in km non si può calcolare.</string>
+    <string name="component_from_event">Data e km di montaggio arrivano dall’intervento: modificali da lì.</string>
+    <string name="component_dismiss">Segna come dismesso</string>
+    <string name="component_dismiss_title">Segnare come dismesso?</string>
+    <string name="component_dismiss_text">Il componente verrà chiuso a oggi, con l’ultimo km noto.</string>
+    <string name="component_dismiss_confirm">Segna dismesso</string>
+    <string name="component_delete">Elimina componente</string>
+    <string name="component_delete_title">Eliminare il componente?</string>
+    <string name="component_delete_text">Verranno eliminati anche i suoi periodi di montaggio. Gli interventi restano.</string>
+    <string name="duration_less_than_month">meno di un mese</string>
+    <string name="duration_both">%1$s e %2$s</string>
+    <plurals name="duration_months">
+        <item quantity="one">%1$d mese</item>
+        <item quantity="many">%1$d mesi</item>
+        <item quantity="other">%1$d mesi</item>
+    </plurals>
+    <plurals name="duration_years">
+        <item quantity="one">%1$d anno</item>
+        <item quantity="many">%1$d anni</item>
+        <item quantity="other">%1$d anni</item>
+    </plurals>
 </resources>

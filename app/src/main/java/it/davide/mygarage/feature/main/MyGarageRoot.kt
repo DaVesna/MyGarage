@@ -46,6 +46,12 @@ import it.davide.mygarage.core.designsystem.AppIcon
 import it.davide.mygarage.core.navigation.*
 import it.davide.mygarage.core.settings.AppSettings
 import it.davide.mygarage.feature.calendar.CalendarScreen
+import it.davide.mygarage.feature.catalog.CustomTypesScreen
+import it.davide.mygarage.feature.component.ComponentCompareScreen
+import it.davide.mygarage.feature.component.ComponentFormScreen
+import it.davide.mygarage.feature.event.AttachmentScreen
+import it.davide.mygarage.feature.event.EventFormScreen
+import it.davide.mygarage.feature.event.EventScreen
 import it.davide.mygarage.feature.garage.GarageScreen
 import it.davide.mygarage.feature.settings.SettingsScreen
 import it.davide.mygarage.feature.stats.StatsScreen
@@ -106,14 +112,15 @@ fun MyGarageRoot(settings: AppSettings, viewModel: RootViewModel = hiltViewModel
                     composable<VehicleRoute> { VehicleDetailScreen() }
                     composable<VehicleFormRoute> { VehicleFormScreen() }
                     composable<ReadingsRoute> { ReadingsScreen() }
-                    composable<EventFormRoute> { Pending() }
-                    composable<EventRoute> { Pending() }
-                    composable<AttachmentRoute> { Pending() }
+                    composable<EventFormRoute> { EventFormScreen() }
+                    composable<EventRoute> { EventScreen() }
+                    composable<AttachmentRoute> { AttachmentScreen() }
+                    composable<CustomTypesRoute> { CustomTypesScreen() }
                     composable<ReminderFormRoute> { Pending() }
                     composable<ReminderRoute> { Pending() }
                     composable<RefuelFormRoute> { Pending() }
-                    composable<ComponentFormRoute> { Pending() }
-                    composable<ComponentCompareRoute> { Pending() }
+                    composable<ComponentFormRoute> { ComponentFormScreen() }
+                    composable<ComponentCompareRoute> { ComponentCompareScreen() }
                     composable<BackupRoute> { Pending() }
                 }
             }

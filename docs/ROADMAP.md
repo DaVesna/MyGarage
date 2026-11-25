@@ -62,18 +62,18 @@ Spunta i task man mano. Ogni milestone ha criteri di accettazione da verificare 
 
 ## M3 · Interventi, catalogo e storico
 
-- [ ] Form evento (SPEC §5): data, km, voci multiple, costo totale e per voce, officina o fai-da-te con autocompletamento, note, allegati.
-- [ ] Ricerca degli interventi in un bottom sheet, con selezione multipla e la voce "Aggiungi «testo» come nuovo intervento" seguita dalla scelta della categoria.
-- [ ] Gestione dei tipi personalizzati in Impostazioni: rinomina, nascondi, elimina se mai usato.
-- [ ] Allegati:
+- [x] Form evento (SPEC §5): data, km, voci multiple, costo totale e per voce, officina o fai-da-te con autocompletamento, note, allegati.
+- [x] Ricerca degli interventi in un bottom sheet, con selezione multipla e la voce "Aggiungi «testo» come nuovo intervento" seguita dalla scelta della categoria.
+- [x] Gestione dei tipi personalizzati in Impostazioni: rinomina, nascondi, elimina se mai usato.
+- [x] Allegati:
   - foto da Photo Picker e da fotocamera, PDF via SAF;
   - copia nello storage interno e compressione delle immagini;
   - anteprima e apertura.
-- [ ] Storico:
+- [x] Storico:
   - timeline per anno e mese;
   - filtri e ricerca testuale;
   - dettaglio, modifica ed eliminazione dell'evento.
-- [ ] Ogni evento con km aggiorna la timeline dei km.
+- [x] Ogni evento con km aggiorna la timeline dei km.
 
 **Criteri:**
 - Registro un tagliando con 4 voci, il costo totale e il costo di una sola voce.
@@ -83,15 +83,15 @@ Spunta i task man mano. Ogni milestone ha criteri di accettazione da verificare 
 
 ## M4 · Componenti con ciclo di vita
 
-- [ ] Flusso di montaggio e sostituzione a partire da una voce di evento (SPEC §6).
-- [ ] Cambio gomme stagionale per auto e furgoni, con set in deposito.
-- [ ] Componenti attuali opzionali, inseribili alla creazione del mezzo o dalla scheda Componenti.
-- [ ] Scheda Componenti:
+- [x] Flusso di montaggio e sostituzione a partire da una voce di evento (SPEC §6).
+- [x] Cambio gomme stagionale per auto e furgoni, con set in deposito.
+- [x] Componenti attuali opzionali, inseribili alla creazione del mezzo o dalla scheda Componenti.
+- [x] Scheda Componenti:
   - componenti montati per slot, con km e tempo d'uso;
   - storico dei dismessi con la durata;
   - confronto per marca e modello.
-- [ ] Una modifica di data o km dell'evento si propaga ai periodi di montaggio; annullamento a catena secondo la regola della SPEC §6.
-- [ ] Test sulla durata, inclusi i periodi multipli dei set stagionali.
+- [x] Una modifica di data o km dell'evento si propaga ai periodi di montaggio; annullamento a catena secondo la regola della SPEC §6.
+- [x] Test sulla durata, inclusi i periodi multipli dei set stagionali.
 
 **Criteri:**
 - Sulla moto sostituisco la gomma posteriore due volte e vedo la durata in km di quella precedente.

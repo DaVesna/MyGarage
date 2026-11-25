@@ -29,3 +29,9 @@ Room è il livello sopra SQLite, un po' come Doctrine o Eloquent: le tabelle son
 ### Per Davide: M2
 
 Ogni schermata ha un ViewModel, che sopravvive alla rotazione dello schermo e tiene lo stato: un po' come un controller che resta in memoria. La schermata legge lo stato e gli manda eventi ("salva", "archivia"); non modifica mai i dati da sola. Il database avvisa il ViewModel quando qualcosa cambia, e il contachilometri gira da solo.
+
+- **M3 e M4 fatte.** Form evento, ricerca con selezione multipla e tipi personalizzati, allegati (foto e PDF aperti sull'emulatore), storico con filtri, flusso dei componenti, scheda Componenti, confronto. Dati di prova: Impostazioni → "Carica dati di prova" (solo debug).
+
+### Per Davide: M3 e M4
+
+Per prendere foto e PDF l'app non chiede permessi: apre il selettore di sistema, e Android le consegna solo i file che scegli. Li copia subito nella sua cartella privata, che le altre app non vedono. Quando apri un PDF con un lettore esterno, gli passa un permesso temporaneo valido solo per quel file (FileProvider).

@@ -13,7 +13,9 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -23,11 +25,15 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import it.davide.mygarage.R
 import it.davide.mygarage.core.designsystem.AppTopBar
+import it.davide.mygarage.core.designsystem.ListRow
 import it.davide.mygarage.core.designsystem.SectionTitle
 import it.davide.mygarage.core.model.AppStyle
 import it.davide.mygarage.core.model.ThemeMode
+import it.davide.mygarage.core.navigation.CustomTypesRoute
+import it.davide.mygarage.core.navigation.LocalAppNav
 import it.davide.mygarage.core.settings.AppSettings
 import it.davide.mygarage.core.settings.SettingsRepository
+import it.davide.mygarage.dev.DevTools
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -44,6 +50,7 @@ class SettingsViewModel @Inject constructor(private val repo: SettingsRepository
 
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
+    val nav = LocalAppNav.current
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -69,7 +76,14 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                         shape = SegmentedButtonDefaults.itemShape(i, AppStyle.entries.size),
                     ) { Text(style.name) }
                 }
+        }
+            ListRow(stringResource(R.string.custom_types_title), onClick = { nav.go(CustomTypesRoute) })
+            if (DevTools.AVAILABLE) {
+                val context = LocalContext.current
+                val scope = rememberCoroutineScope()
+                ListRow("Carica dati di prova", onClick = { scope.launch { DevTools.loadSample(context) } })
+                ListRow("Carica 500 interventi", onClick = { scope.launch { DevTools.loadBulk(context) } })
+            }
             }
         }
     }
-}

@@ -23,3 +23,8 @@ Formato: data, contesto, scelta, motivo.
 - **2026-11-25 · Illustrazioni in un asset di testo.** Le 24 illustrazioni sono descritte in `assets/art/vehicles.txt` (ruolo + path SVG) e disegnate da un solo renderer, invece di 48 file XML. Il colore della carrozzeria si applica al ruolo `body`; ombre e bordi si ricavano da lì, così restano leggibili su carrozzerie chiare e scure.
 - **2026-11-25 · Lingua fissata in italiano.** L'app imposta la propria lingua con `LocaleManager`: i testi di Material (calendario compreso) sono in italiano anche su un telefono in un'altra lingua.
 - **2026-11-25 · Componenti alla creazione del mezzo.** Un interruttore nel form apre la scheda Componenti dopo il salvataggio, invece di allungare il form.
+- **2026-11-25 · M3 e M4 in un commit.** Il form dell'evento e il flusso dei componenti condividono le stesse schermate: le due milestone sono verificate e committate insieme.
+- **2026-11-25 · Scheda della voce.** Per le voci con un componente si apre da sola. Chiuderla trascinando vale come conferma, così i dati scritti non si perdono. Sulle voci già salvate non si cambia il treno montato: per quello si elimina la voce e si rifà.
+- **2026-11-25 · Costo totale.** Finché non lo si tocca segue la somma delle voci; dopo, la somma resta scritta sotto il campo.
+- **2026-11-25 · Filtri dello storico.** I rifornimenti non hanno categoria, officina e voci: quei filtri e la ricerca testuale li nascondono.
+- **2026-11-25 · Menu sviluppatore.** È in `src/debug`; in `src/release` c'è una versione vuota. I suoi testi non sono in `strings.xml` perché non arrivano mai a una build release.
