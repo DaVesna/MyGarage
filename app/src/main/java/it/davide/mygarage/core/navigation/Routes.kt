@@ -14,7 +14,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object SettingsRoute
 
-@Serializable data class VehicleRoute(val id: Long, val openKmDialog: Boolean = false)
+@Serializable data class VehicleRoute(val id: Long, val tab: Int = 0, val openKmDialog: Boolean = false)
 
 @Serializable data class VehicleFormRoute(val id: Long = 0)
 

@@ -23,3 +23,9 @@ Un'app Compose disegna l'interfaccia con funzioni Kotlin annotate `@Composable`:
 ### Per Davide: M1
 
 Room è il livello sopra SQLite, un po' come Doctrine o Eloquent: le tabelle sono classi (`@Entity`) e le query stanno nei DAO, controllate già in compilazione. Una query può restituire un `Flow`: quando la tabella cambia, il risultato si aggiorna da solo e la schermata si ridisegna, senza ricaricare nulla a mano.
+
+- **M2 fatta.** Illustrazioni, form del mezzo, Garage, dettaglio con contachilometri, letture km con avviso, archivio ed eliminazione. Provato sull'emulatore in Sobrio chiaro e Sportivo scuro, anche con testo a 1.3.
+
+### Per Davide: M2
+
+Ogni schermata ha un ViewModel, che sopravvive alla rotazione dello schermo e tiene lo stato: un po' come un controller che resta in memoria. La schermata legge lo stato e gli manda eventi ("salva", "archivia"); non modifica mai i dati da sola. Il database avvisa il ViewModel quando qualcosa cambia, e il contachilometri gira da solo.

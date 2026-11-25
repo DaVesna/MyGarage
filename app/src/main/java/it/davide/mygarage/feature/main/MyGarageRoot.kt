@@ -2,6 +2,9 @@ package it.davide.mygarage.feature.main
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +21,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -39,15 +43,15 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import it.davide.mygarage.R
 import it.davide.mygarage.core.common.AppMessages
 import it.davide.mygarage.core.designsystem.AppIcon
-import it.davide.mygarage.core.navigation.CalendarRoute
-import it.davide.mygarage.core.navigation.GarageRoute
-import it.davide.mygarage.core.navigation.SettingsRoute
-import it.davide.mygarage.core.navigation.StatsRoute
+import it.davide.mygarage.core.navigation.*
 import it.davide.mygarage.core.settings.AppSettings
 import it.davide.mygarage.feature.calendar.CalendarScreen
 import it.davide.mygarage.feature.garage.GarageScreen
 import it.davide.mygarage.feature.settings.SettingsScreen
 import it.davide.mygarage.feature.stats.StatsScreen
+import it.davide.mygarage.feature.vehicle.ReadingsScreen
+import it.davide.mygarage.feature.vehicle.VehicleDetailScreen
+import it.davide.mygarage.feature.vehicle.VehicleFormScreen
 import javax.inject.Inject
 
 private data class TopLevel(
@@ -70,6 +74,7 @@ class RootViewModel @Inject constructor(val messages: AppMessages) : ViewModel()
 @Composable
 fun MyGarageRoot(settings: AppSettings, viewModel: RootViewModel = hiltViewModel()) {
     val nav = rememberNavController()
+    val appNav = remember(nav) { AppNav(nav) }
     val entry by nav.currentBackStackEntryAsState()
     val current = topLevels.firstOrNull { top -> entry?.destination?.hasRoute(top.route::class) == true }
     val snackbar = remember { SnackbarHostState() }
@@ -87,15 +92,34 @@ fun MyGarageRoot(settings: AppSettings, viewModel: RootViewModel = hiltViewModel
             Modifier.weight(1f)
                 .then(if (current != null) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier),
         ) {
-            NavHost(nav, startDestination = GarageRoute) {
-                composable<GarageRoute> { GarageScreen() }
-                composable<CalendarRoute> { CalendarScreen() }
-                composable<StatsRoute> { StatsScreen() }
-                composable<SettingsRoute> { SettingsScreen() }
+            CompositionLocalProvider(LocalAppNav provides appNav) {
+                NavHost(
+                    nav,
+                    startDestination = GarageRoute,
+                    enterTransition = { fadeIn(tween(180)) },
+                    exitTransition = { fadeOut(tween(120)) },
+                ) {
+                    composable<GarageRoute> { GarageScreen() }
+                    composable<CalendarRoute> { CalendarScreen() }
+                    composable<StatsRoute> { StatsScreen() }
+                    composable<SettingsRoute> { SettingsScreen() }
+                    composable<VehicleRoute> { VehicleDetailScreen() }
+                    composable<VehicleFormRoute> { VehicleFormScreen() }
+                    composable<ReadingsRoute> { ReadingsScreen() }
+                    composable<EventFormRoute> { Pending() }
+                    composable<EventRoute> { Pending() }
+                    composable<AttachmentRoute> { Pending() }
+                    composable<ReminderFormRoute> { Pending() }
+                    composable<ReminderRoute> { Pending() }
+                    composable<RefuelFormRoute> { Pending() }
+                    composable<ComponentFormRoute> { Pending() }
+                    composable<ComponentCompareRoute> { Pending() }
+                    composable<BackupRoute> { Pending() }
+                }
             }
             SnackbarHost(
                 snackbar,
-                Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 4.dp),
+                Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 76.dp),
             )
         }
         if (current != null) {
@@ -119,3 +143,6 @@ fun MyGarageRoot(settings: AppSettings, viewModel: RootViewModel = hiltViewModel
         }
     }
 }
+
+@Composable
+private fun Pending() = Box(Modifier.fillMaxSize())

@@ -20,3 +20,6 @@ Formato: data, contesto, scelta, motivo.
 - **2026-11-25 · Spesa per categoria con una sola voce senza costo.** Il totale va alla categoria di quella voce, perché non c'è nulla da ripartire. "Non ripartito" resta per gli eventi con più voci.
 - **2026-11-25 · Periodo parziale.** La fine del periodo si limita a oggi: altrimenti l'anno in corso sarebbe sempre segnalato come parziale.
 - **2026-11-25 · Scadenza da completare.** La risposta "Non lo so" sull'ultima revisione crea una scadenza attiva senza data, mostrata come "Data da inserire" e in fondo all'ordine di urgenza.
+- **2026-11-25 · Illustrazioni in un asset di testo.** Le 24 illustrazioni sono descritte in `assets/art/vehicles.txt` (ruolo + path SVG) e disegnate da un solo renderer, invece di 48 file XML. Il colore della carrozzeria si applica al ruolo `body`; ombre e bordi si ricavano da lì, così restano leggibili su carrozzerie chiare e scure.
+- **2026-11-25 · Lingua fissata in italiano.** L'app imposta la propria lingua con `LocaleManager`: i testi di Material (calendario compreso) sono in italiano anche su un telefono in un'altra lingua.
+- **2026-11-25 · Componenti alla creazione del mezzo.** Un interruttore nel form apre la scheda Componenti dopo il salvataggio, invece di allungare il form.

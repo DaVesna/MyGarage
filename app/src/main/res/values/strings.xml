@@ -20,4 +20,244 @@
     <!-- Impostazioni -->
     <string name="settings_theme">Tema</string>
     <string name="settings_style">Stile</string>
+
+    <!-- Azioni e campi comuni -->
+    <string name="save">Salva</string>
+    <string name="delete">Elimina</string>
+    <string name="edit">Modifica</string>
+    <string name="ok">OK</string>
+    <string name="more_options">Altre opzioni</string>
+    <string name="today">Oggi</string>
+    <string name="none_option">Nessuna scelta</string>
+    <string name="clear_value">Cancella il valore</string>
+    <string name="choose_date">Scegli la data</string>
+    <string name="discard_title">Uscire senza salvare?</string>
+    <string name="discard_text">Le modifiche non salvate andranno perse.</string>
+    <string name="discard_confirm">Esci senza salvare</string>
+    <string name="discard_keep">Continua a modificare</string>
+    <string name="field_date">Data</string>
+    <string name="field_km">Km</string>
+    <string name="field_notes">Note</string>
+    <string name="km_suffix">km</string>
+    <string name="euro_suffix">€</string>
+    <string name="error_generic">Operazione non riuscita. Riprova.</string>
+    <string name="km_value">%1$s km</string>
+    <string name="separator_dot">%1$s · %2$s</string>
+
+    <!-- Tipi di mezzo -->
+    <string name="type_auto">Auto</string>
+    <string name="type_moto">Moto</string>
+    <string name="type_scooter">Scooter</string>
+    <string name="type_furgone">Furgone</string>
+
+    <!-- Alimentazione -->
+    <string name="fuel_type_benzina">Benzina</string>
+    <string name="fuel_type_diesel">Diesel</string>
+    <string name="fuel_type_gpl_benzina">GPL e benzina</string>
+    <string name="fuel_type_metano_benzina">Metano e benzina</string>
+    <string name="fuel_type_ibrida_benzina">Ibrida benzina</string>
+    <string name="fuel_type_ibrida_diesel">Ibrida diesel</string>
+    <string name="fuel_type_ibrida_plugin">Ibrida plug-in</string>
+    <string name="fuel_type_elettrica">Elettrica</string>
+    <string name="fuel_type_altro">Altro</string>
+
+    <!-- Carburanti e unità -->
+    <string name="fuel_benzina">Benzina</string>
+    <string name="fuel_diesel">Diesel</string>
+    <string name="fuel_gpl">GPL</string>
+    <string name="fuel_metano">Metano</string>
+    <string name="fuel_elettrico">Elettrico</string>
+    <string name="unit_l">l</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_kwh">kWh</string>
+
+    <!-- Categorie -->
+    <string name="category_motore">Motore e lubrificazione</string>
+    <string name="category_filtri">Filtri</string>
+    <string name="category_alimentazione">Alimentazione e accensione</string>
+    <string name="category_raffreddamento">Raffreddamento</string>
+    <string name="category_distribuzione">Distribuzione e cinghie</string>
+    <string name="category_trasmissione">Trasmissione e frizione</string>
+    <string name="category_pneumatici">Pneumatici e ruote</string>
+    <string name="category_freni">Freni</string>
+    <string name="category_sospensioni">Sospensioni e sterzo</string>
+    <string name="category_elettrico">Impianto elettrico</string>
+    <string name="category_luci">Luci</string>
+    <string name="category_clima">Clima e abitacolo</string>
+    <string name="category_carrozzeria">Carrozzeria e vetri</string>
+    <string name="category_scarico">Scarico ed emissioni</string>
+    <string name="category_cura">Pulizia e cura</string>
+    <string name="category_pratiche">Pratiche e documenti</string>
+    <string name="category_accessori">Accessori</string>
+    <string name="category_controlli">Controlli e diagnosi</string>
+    <string name="category_unassigned">Non ripartito</string>
+
+    <!-- Componenti -->
+    <string name="kind_pneumatico">Pneumatico</string>
+    <string name="kind_pastiglie">Pastiglie freno</string>
+    <string name="kind_dischi">Dischi freno</string>
+    <string name="kind_ammortizzatori">Ammortizzatori</string>
+    <string name="kind_batteria">Batteria</string>
+    <string name="kind_frizione">Frizione</string>
+    <string name="kind_cinghia_distribuzione">Cinghia di distribuzione</string>
+    <string name="kind_cinghia_servizi">Cinghia servizi</string>
+    <string name="kind_catena">Kit catena</string>
+    <string name="kind_cinghia_trasmissione">Cinghia di trasmissione</string>
+    <string name="slot_anteriore">Anteriore</string>
+    <string name="slot_posteriore">Posteriore</string>
+    <string name="slot_treno">Treno di pneumatici</string>
+    <string name="kind_with_slot">%1$s, %2$s</string>
+    <string name="season_estivo">Estivo</string>
+    <string name="season_invernale">Invernale</string>
+    <string name="season_quattro_stagioni">Quattro stagioni</string>
+
+    <!-- Esecuzione -->
+    <string name="execution_officina">Officina</string>
+    <string name="execution_fai_da_te">Fai da te</string>
+
+    <!-- Colori carrozzeria -->
+    <string name="color_bianco">Bianco</string>
+    <string name="color_nero">Nero</string>
+    <string name="color_grafite">Grafite</string>
+    <string name="color_argento">Argento</string>
+    <string name="color_blu">Blu</string>
+    <string name="color_azzurro">Azzurro</string>
+    <string name="color_rosso">Rosso</string>
+    <string name="color_verde">Verde</string>
+    <string name="color_verde_militare">Verde militare</string>
+    <string name="color_giallo">Giallo</string>
+    <string name="color_arancione">Arancione</string>
+    <string name="color_sabbia">Sabbia</string>
+    <string name="label_color_n">Colore etichetta %1$d</string>
+
+    <!-- Contachilometri e letture -->
+    <string name="odometer_unknown">Km non ancora inseriti</string>
+    <string name="odometer_estimate">oggi circa %1$s km</string>
+    <string name="odometer_no_data">Nessuna lettura. Aggiungi i km con il pulsante +.</string>
+    <string name="km_dialog_title">Aggiorna i km</string>
+    <string name="km_dialog_edit_title">Modifica la lettura</string>
+    <string name="km_dialog_save">Salva lettura</string>
+    <string name="km_saved">Lettura salvata</string>
+    <string name="km_deleted">Lettura eliminata</string>
+    <string name="km_last_known">Ultimo dato: %1$s km il %2$s</string>
+    <string name="error_km_required">Inserisci i km, per esempio 38200.</string>
+    <string name="field_note">Nota</string>
+    <string name="km_conflict_title">Controlla i km</string>
+    <string name="km_conflict_before">Il %1$s risultano già %2$s km, più di quelli inseriti.</string>
+    <string name="km_conflict_after">Il %1$s risultano %2$s km, meno di quelli inseriti.</string>
+    <string name="km_conflict_save">Salva comunque</string>
+    <string name="km_conflict_fix">Correggi</string>
+    <string name="readings_title">Letture km</string>
+    <string name="readings_empty">Qui troverai tutte le letture dei km. Aggiungi la prima con il pulsante +.</string>
+    <string name="reading_source_manuale">Lettura libera</string>
+    <string name="reading_source_intervento">Da un intervento</string>
+    <string name="reading_source_rifornimento">Da un rifornimento</string>
+    <string name="reading_source_creazione">Km iniziali</string>
+    <string name="reading_delete_title">Eliminare la lettura?</string>
+    <string name="reading_delete_text">La lettura di %1$s km del %2$s verrà eliminata.</string>
+
+    <!-- Garage -->
+    <string name="garage_upcoming">In arrivo</string>
+    <string name="garage_upcoming_empty">Nessuna scadenza in arrivo. Aggiungile dalla pagina di un mezzo.</string>
+    <string name="garage_vehicles">I tuoi mezzi</string>
+    <string name="garage_archived">Archiviati</string>
+    <string name="garage_show_archived">Mostra archiviati</string>
+    <string name="garage_hide_archived">Nascondi archiviati</string>
+    <string name="garage_add_vehicle">Aggiungi mezzo</string>
+    <string name="garage_empty_title">Il tuo garage è vuoto</string>
+    <string name="garage_no_km">Km da inserire</string>
+    <string name="garage_nothing_due">Nessuna scadenza</string>
+
+    <!-- Mezzo -->
+    <string name="vehicle_new">Nuovo mezzo</string>
+    <string name="vehicle_edit">Modifica mezzo</string>
+    <string name="vehicle_save_new">Aggiungi mezzo</string>
+    <string name="vehicle_save">Salva mezzo</string>
+    <string name="vehicle_added">Mezzo aggiunto</string>
+    <string name="vehicle_saved">Mezzo salvato</string>
+    <string name="vehicle_archived">Mezzo archiviato</string>
+    <string name="vehicle_restored">Mezzo ripristinato</string>
+    <string name="vehicle_deleted">Mezzo eliminato</string>
+    <string name="vehicle_illustration_n">Illustrazione %1$d, %2$s</string>
+    <string name="vehicle_body_color">Colore della carrozzeria</string>
+    <string name="vehicle_label_color">Colore etichetta</string>
+    <string name="vehicle_label_color_hint">Identifica il mezzo nel calendario e nei grafici.</string>
+    <string name="vehicle_name">Nome</string>
+    <string name="vehicle_name_error">Scrivi un nome, per esempio Ténéré.</string>
+    <string name="vehicle_section_data">Dati del mezzo</string>
+    <string name="vehicle_section_registration">Immatricolazione e acquisto</string>
+    <string name="vehicle_section_notes">Note</string>
+    <string name="vehicle_brand">Marca</string>
+    <string name="vehicle_model">Modello</string>
+    <string name="vehicle_version">Versione</string>
+    <string name="vehicle_year">Anno</string>
+    <string name="vehicle_year_error">Scrivi l’anno con 4 cifre, per esempio 2021.</string>
+    <string name="vehicle_plate">Targa</string>
+    <string name="vehicle_vin">Numero di telaio</string>
+    <string name="vehicle_fuel">Alimentazione</string>
+    <string name="vehicle_displacement">Cilindrata</string>
+    <string name="cc_suffix">cc</string>
+    <string name="vehicle_first_registration">Prima immatricolazione</string>
+    <string name="vehicle_first_registration_hint">Serve per calcolare la revisione.</string>
+    <string name="vehicle_purchase_date">Data di acquisto</string>
+    <string name="vehicle_purchase_km">Km all’acquisto</string>
+    <string name="vehicle_current_km">Km attuali</string>
+    <string name="vehicle_add_components">Registra i componenti montati adesso</string>
+    <string name="vehicle_add_components_hint">Dopo il salvataggio si apre la scheda Componenti.</string>
+    <string name="vehicle_menu_ask_km_on">Riattiva la richiesta dei km</string>
+    <string name="vehicle_menu_ask_km_off">Disattiva la richiesta dei km</string>
+    <string name="vehicle_ask_km_on">Richiesta dei km riattivata</string>
+    <string name="vehicle_ask_km_off">Richiesta dei km disattivata</string>
+    <string name="vehicle_menu_archive">Archivia</string>
+    <string name="vehicle_menu_restore">Ripristina</string>
+    <string name="vehicle_menu_readings">Letture km</string>
+    <string name="vehicle_archive_title">Archiviare %1$s?</string>
+    <string name="vehicle_archive_text">Il mezzo sparirà dal Garage e dal calendario e le sue scadenze non manderanno notifiche. I dati restano consultabili e potrai ripristinarlo quando vuoi.</string>
+    <string name="vehicle_delete_title">Eliminare %1$s?</string>
+    <string name="vehicle_delete_text">Verrà cancellato tutto: interventi, allegati, scadenze, rifornimenti, componenti e letture km. Non si può annullare.</string>
+    <string name="vehicle_delete_confirm">Elimina tutto</string>
+    <string name="vehicle_delete_archive">Archivia invece</string>
+    <string name="vehicle_delete_export">Esporta prima i dati</string>
+    <string name="vehicle_archived_notice">Questo mezzo è archiviato.</string>
+    <string name="vehicle_tab_overview">Panoramica</string>
+    <string name="vehicle_tab_history">Storico</string>
+    <string name="vehicle_tab_reminders">Scadenze</string>
+    <string name="vehicle_tab_components">Componenti</string>
+    <string name="vehicle_tab_fuel">Consumi</string>
+    <string name="fab_open">Apri le azioni</string>
+    <string name="fab_close">Chiudi le azioni</string>
+    <string name="fab_event">Intervento</string>
+    <string name="fab_reminder">Scadenza</string>
+    <string name="fab_refuel">Rifornimento</string>
+    <string name="fab_km">Lettura km</string>
+    <string name="overview_empty">Qui vedrai scadenze, prossimi lavori e ultimi interventi. Comincia con il pulsante +.</string>
+    <string name="history_empty">Qui troverai gli interventi su questo mezzo. Registra il primo con il pulsante +.</string>
+    <string name="reminders_empty">Qui troverai assicurazione, bollo, revisione e lavori programmati. Aggiungi la prima scadenza con il pulsante +.</string>
+    <string name="components_empty">Qui vedrai quanto durano gomme, freni, batteria e gli altri componenti.</string>
+    <string name="fuel_empty">Qui vedrai consumi e spesa. Registra il primo rifornimento con il pulsante +.</string>
+
+    <!-- Stato delle scadenze -->
+    <string name="status_overdue">Scaduta</string>
+    <string name="status_soon">In scadenza</string>
+    <string name="status_near">Vicina</string>
+    <string name="status_ok">OK</string>
+    <string name="due_today">Scade oggi</string>
+    <string name="due_tomorrow">Scade domani</string>
+    <plurals name="due_in_days">
+        <item quantity="one">Scade tra %1$d giorno</item>
+        <item quantity="many">Scade tra %1$d giorni</item>
+        <item quantity="other">Scade tra %1$d giorni</item>
+    </plurals>
+    <string name="due_on">Scade il %1$s</string>
+    <string name="due_yesterday">Scaduta ieri</string>
+    <plurals name="due_days_ago">
+        <item quantity="one">Scaduta da %1$d giorno</item>
+        <item quantity="many">Scaduta da %1$d giorni</item>
+        <item quantity="other">Scaduta da %1$d giorni</item>
+    </plurals>
+    <string name="km_left">Mancano %1$s km</string>
+    <string name="km_reached">Km raggiunti</string>
+    <string name="km_exceeded">Superata di %1$s km</string>
+    <string name="km_due_at">A %1$s km</string>
+    <string name="due_missing">Data da inserire</string>
 </resources>

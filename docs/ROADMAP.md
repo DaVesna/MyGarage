@@ -41,19 +41,19 @@ Spunta i task man mano. Ogni milestone ha criteri di accettazione da verificare 
 
 ## M2 · Garage, mezzi e chilometri
 
-- [ ] 24 illustrazioni vettoriali originali (6 per tipo di mezzo), con un livello carrozzeria colorabile (SPEC §14).
-- [ ] Creazione e modifica del mezzo (SPEC §3): tipo, illustrazione, colore della carrozzeria, nome obbligatorio, campi facoltativi raggruppati, km attuali.
-- [ ] Garage:
+- [x] 24 illustrazioni vettoriali originali (6 per tipo di mezzo), con un livello carrozzeria colorabile (SPEC §14).
+- [x] Creazione e modifica del mezzo (SPEC §3): tipo, illustrazione, colore della carrozzeria, nome obbligatorio, campi facoltativi raggruppati, km attuali.
+- [x] Garage:
   - sezione "In arrivo", per ora vuota ma con uno stato vuoto coerente;
   - griglia dei mezzi;
   - mezzi archiviati visibili tramite filtro.
-- [ ] Archivia, ripristina ed elimina, con le conferme previste (SPEC §3).
-- [ ] Dettaglio mezzo:
+- [x] Archivia, ripristina ed elimina, con le conferme previste (SPEC §3).
+- [x] Dettaglio mezzo:
   - intestazione con il contachilometri a rulli;
   - schede Panoramica, Storico, Scadenze, Componenti e Consumi, vuote finché non vengono implementate;
   - menu.
-- [ ] Letture km libere: inserimento rapido, elenco, modifica e validazione con avviso (SPEC §4).
-- [ ] Logica per "ultimo km noto" e "stima oggi", con test.
+- [x] Letture km libere: inserimento rapido, elenco, modifica e validazione con avviso (SPEC §4).
+- [x] Logica per "ultimo km noto" e "stima oggi", con test.
 
 **Criteri:**
 - Creo una moto e un'auto con illustrazioni e colori diversi, e aggiungo delle letture.
