@@ -120,7 +120,7 @@ private fun ConsumptionChart(c: FuelConsumption, unit: ConsumptionUnit, showFuel
     }
     val labels = remember(segments) { segments.map { "${it.date.dayOfMonth}/${it.date.monthValue}" } }
     val description = stringResource(
-        R.string.fuel_chart_description, title, segments.size,
+        R.string.fuel_chart_description, title,
         ConsumptionText.format(res, segments.last().kmPerUnit, c.fuel.unit, unit),
     )
     Surface(

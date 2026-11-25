@@ -43,6 +43,7 @@ import it.davide.mygarage.R
 import it.davide.mygarage.core.common.AppMessages
 import it.davide.mygarage.core.designsystem.AppIcon
 import it.davide.mygarage.core.navigation.*
+import it.davide.mygarage.feature.backup.BackupScreen
 import it.davide.mygarage.feature.calendar.CalendarScreen
 import it.davide.mygarage.feature.catalog.CustomTypesScreen
 import it.davide.mygarage.feature.component.ComponentCompareScreen
@@ -151,7 +152,7 @@ fun MyGarageRoot(
                     composable<RefuelFormRoute> { RefuelFormScreen() }
                     composable<ComponentFormRoute> { ComponentFormScreen() }
                     composable<ComponentCompareRoute> { ComponentCompareScreen() }
-                    composable<BackupRoute> { Pending() }
+                    composable<BackupRoute> { BackupScreen() }
                     composable<ReliabilityRoute> { ReliabilityScreen() }
                     composable<LicensesRoute> { LicensesScreen() }
                 }
@@ -183,5 +184,3 @@ fun MyGarageRoot(
     }
 }
 
-@Composable
-private fun Pending() = Box(Modifier.fillMaxSize())

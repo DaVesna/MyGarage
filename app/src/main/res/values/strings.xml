@@ -24,7 +24,6 @@
     <!-- Azioni e campi comuni -->
     <string name="save">Salva</string>
     <string name="delete">Elimina</string>
-    <string name="edit">Modifica</string>
     <string name="ok">OK</string>
     <string name="more_options">Altre opzioni</string>
     <string name="today">Oggi</string>
@@ -668,7 +667,7 @@
     <string name="fuel_need_two">Servono almeno due pieni.</string>
     <string name="fuel_bifuel_notice">Il mezzo usa due carburanti: i consumi sono indicativi.</string>
     <string name="fuel_chart">Consumo nel tempo</string>
-    <string name="fuel_chart_description">%1$s, %2$d valori. Ultimo: %3$s.</string>
+    <string name="fuel_chart_description">%1$s. Ultimo valore: %2$s.</string>
     <string name="fuel_list">Rifornimenti</string>
 
     <!-- Statistiche -->
@@ -692,4 +691,75 @@
     <string name="stats_km_year">Km per anno</string>
     <string name="stats_components">Durata dei componenti</string>
     <string name="stats_components_empty">Quando sostituirai un componente, qui vedrai quanto è durato.</string>
+
+    <!-- Backup -->
+    <string name="backup_explain">L’export crea un file ZIP con tabelle CSV, leggibili anche con Excel, e gli allegati. Conservane una copia fuori dal telefono.</string>
+    <string name="backup_export">Esporta dati</string>
+    <string name="backup_exported">Dati esportati</string>
+    <string name="backup_export_error">Export non riuscito. Controlla lo spazio libero e scegli un’altra cartella.</string>
+    <string name="backup_import_section">Importa da un backup</string>
+    <string name="backup_import_explain">I dati del backup sostituiscono quelli attuali. Prima di farlo vedrai un riepilogo.</string>
+    <string name="backup_import">Importa dati</string>
+    <string name="backup_imported">Dati importati</string>
+    <string name="backup_import_failed">Import non riuscito. I dati di prima si ripristinano dai backup di sicurezza.</string>
+    <string name="backup_safety_section">Backup di sicurezza</string>
+    <string name="backup_safety_explain">Prima di ogni import l’app salva i dati attuali. Restano gli ultimi 3.</string>
+    <string name="backup_safety_empty">Non ci sono ancora backup di sicurezza.</string>
+    <string name="backup_safety_restore">Tocca per ripristinare</string>
+    <string name="backup_confirm_title">Importare questo backup?</string>
+    <string name="backup_confirm_date">Creato il %1$s.</string>
+    <string name="backup_confirm_summary">Contiene: %1$s.</string>
+    <string name="backup_confirm_replace">I dati attuali verranno sostituiti. Prima ne viene salvata una copia di sicurezza.</string>
+    <string name="backup_confirm_yes">Importa dati</string>
+    <plurals name="count_vehicles">
+        <item quantity="one">%1$d mezzo</item>
+        <item quantity="many">%1$d mezzi</item>
+        <item quantity="other">%1$d mezzi</item>
+    </plurals>
+    <plurals name="count_events">
+        <item quantity="one">%1$d intervento</item>
+        <item quantity="many">%1$d interventi</item>
+        <item quantity="other">%1$d interventi</item>
+    </plurals>
+    <plurals name="count_reminders">
+        <item quantity="one">%1$d scadenza</item>
+        <item quantity="many">%1$d scadenze</item>
+        <item quantity="other">%1$d scadenze</item>
+    </plurals>
+    <plurals name="count_refuels">
+        <item quantity="one">%1$d rifornimento</item>
+        <item quantity="many">%1$d rifornimenti</item>
+        <item quantity="other">%1$d rifornimenti</item>
+    </plurals>
+    <plurals name="count_readings">
+        <item quantity="one">%1$d lettura km</item>
+        <item quantity="many">%1$d letture km</item>
+        <item quantity="other">%1$d letture km</item>
+    </plurals>
+    <plurals name="count_components">
+        <item quantity="one">%1$d componente</item>
+        <item quantity="many">%1$d componenti</item>
+        <item quantity="other">%1$d componenti</item>
+    </plurals>
+    <plurals name="count_attachments">
+        <item quantity="one">%1$d allegato</item>
+        <item quantity="many">%1$d allegati</item>
+        <item quantity="other">%1$d allegati</item>
+    </plurals>
+    <string name="backup_error_title">Il backup non si può importare</string>
+    <string name="backup_error_untouched">I tuoi dati non sono stati toccati.</string>
+    <string name="backup_error_not_backup">Il file non è un backup di MyGarage: manca info.csv.</string>
+    <string name="backup_error_unreadable">Il file non si può leggere. Controlla che sia uno ZIP completo.</string>
+    <string name="backup_error_version">La versione del formato è «%1$s», ma questa app legge solo la 1. Aggiorna MyGarage.</string>
+    <string name="backup_error_missing_file">Nel backup manca il file %1$s.</string>
+    <string name="backup_error_column">In %1$s manca la colonna «%2$s».</string>
+    <string name="backup_error_value">%1$s, riga %2$d: il valore di «%3$s» non è valido («%4$s»).</string>
+    <string name="backup_error_reference">%1$s, riga %2$d: «%3$s» indica un elemento che non esiste (%4$s).</string>
+    <string name="backup_error_duplicate">%1$s, riga %2$d: l’id %3$s è ripetuto.</string>
+    <string name="backup_error_attachment">%1$s, riga %2$d: manca il file allegati/%3$s.</string>
+    <string name="backup_banner">Non esporti i dati da più di 60 giorni. Salvane una copia fuori dal telefono.</string>
+    <string name="backup_banner_never">Non hai ancora esportato i dati. Salvane una copia fuori dal telefono.</string>
+    <string name="backup_banner_action">Vai al backup</string>
+
+    <string name="backup_confirm_empty">nessun dato</string>
 </resources>

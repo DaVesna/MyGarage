@@ -364,3 +364,34 @@ interface WipeDao {
     @Query("DELETE FROM intervention_type WHERE catalog_key IS NULL")
     suspend fun customTypes()
 }
+
+/** Inserimenti in blocco dell'import, con gli id del backup. */
+@Dao
+interface BackupDao {
+    @Insert
+    suspend fun vehicles(rows: List<Vehicle>)
+
+    @Insert
+    suspend fun readings(rows: List<OdometerReading>)
+
+    @Insert
+    suspend fun events(rows: List<MaintenanceEvent>)
+
+    @Insert
+    suspend fun items(rows: List<EventItem>)
+
+    @Insert
+    suspend fun attachments(rows: List<Attachment>)
+
+    @Insert
+    suspend fun components(rows: List<VehicleComponent>)
+
+    @Insert
+    suspend fun periods(rows: List<ComponentPeriod>)
+
+    @Insert
+    suspend fun reminders(rows: List<Reminder>)
+
+    @Insert
+    suspend fun refuels(rows: List<Refuel>)
+}

@@ -49,6 +49,7 @@ abstract class MyGarageDatabase : RoomDatabase() {
     abstract fun notificationLogDao(): NotificationLogDao
     abstract fun refuelDao(): RefuelDao
     abstract fun wipeDao(): WipeDao
+    abstract fun backupDao(): BackupDao
 }
 
 @Module

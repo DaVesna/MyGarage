@@ -165,14 +165,14 @@ Spunta i task man mano. Ogni milestone ha criteri di accettazione da verificare 
 
 ## M10 · Backup CSV
 
-- [ ] Export in ZIP come da SPEC §12, tramite SAF. Data dell'ultimo export nelle Impostazioni; banner nel Garage se sono passati più di 60 giorni.
-- [ ] Import da ZIP:
+- [x] Export in ZIP come da SPEC §12, tramite SAF. Data dell'ultimo export nelle Impostazioni; banner nel Garage se sono passati più di 60 giorni.
+- [x] Import da ZIP:
   - validazione e riepilogo;
   - backup di sicurezza automatico;
   - sostituzione dei dati in un'unica transazione;
   - ripristino degli allegati e riprogrammazione delle notifiche.
-- [ ] Test di round trip: dopo export e import i dati sono identici. Includere accenti, punti e virgola e a capo nelle note, decimali, allegati.
-- [ ] Controllo del formato per Excel italiano: BOM, separatore `;`, decimali con la virgola.
+- [x] Test di round trip: dopo export e import i dati sono identici. Includere accenti, punti e virgola e a capo nelle note, decimali, allegati.
+- [x] Controllo del formato per Excel italiano: BOM, separatore `;`, decimali con la virgola.
 
 **Criteri:** esporto, cancello i dati dell'app, reimporto e ritrovo tutto, allegati compresi, con le notifiche di nuovo programmate.
 

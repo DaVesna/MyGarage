@@ -53,3 +53,9 @@ Android non lascia girare un programma in sottofondo come un cron. L'app chiede 
 ### Per Davide: M7, M8 e M9
 
 Queste schermate non salvano niente di proprio: sono "viste" calcolate ogni volta dagli stessi dati. Il codice che somma, interpola e raggruppa è fatto di funzioni pure (stessi dati, stesso risultato), quindi si può provare con i test senza aprire l'app. Quando aggiungi un intervento, i flussi del database fanno ricalcolare da soli calendario e statistiche.
+
+- **M10 fatta.** Export e import ZIP/CSV, validazione con file e riga, copie di sicurezza (ultime 3, ripristinabili), banner nel Garage. Test di andata e ritorno con accenti, punti e virgola, a capo, decimali e allegati. Sull'emulatore: export, dati dell'app cancellati, import dall'onboarding, tutto ritrovato e allarme riprogrammato.
+
+### Per Davide: M10
+
+L'app non vede le cartelle del telefono: per salvare il backup apre il selettore di sistema (Storage Access Framework), tu scegli dove e lei riceve il permesso di scrivere solo quel file. L'import lavora in una transazione, come in MySQL: o entra tutto o non cambia niente. I CSV si aprono in Excel con un doppio clic.

@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +54,7 @@ import it.davide.mygarage.core.designsystem.AppIcon
 import it.davide.mygarage.core.designsystem.AppIconButton
 import it.davide.mygarage.core.designsystem.AppTopBar
 import it.davide.mygarage.core.designsystem.EmptyState
+import it.davide.mygarage.core.designsystem.Notice
 import it.davide.mygarage.core.designsystem.SectionTitle
 import it.davide.mygarage.core.designsystem.ThinDivider
 import it.davide.mygarage.core.designsystem.VehicleIllustration
@@ -64,10 +66,12 @@ import it.davide.mygarage.core.domain.OdometerMath
 import it.davide.mygarage.core.domain.ReminderRules
 import it.davide.mygarage.core.domain.Urgency
 import it.davide.mygarage.core.model.ReminderStatus
+import it.davide.mygarage.core.navigation.BackupRoute
 import it.davide.mygarage.core.navigation.LocalAppNav
 import it.davide.mygarage.core.navigation.ReminderRoute
 import it.davide.mygarage.core.navigation.VehicleFormRoute
 import it.davide.mygarage.core.navigation.VehicleRoute
+import it.davide.mygarage.core.settings.AppSettings
 import it.davide.mygarage.core.settings.SettingsRepository
 import it.davide.mygarage.feature.reminder.ReminderItem
 import it.davide.mygarage.feature.reminder.ReminderRow
@@ -78,8 +82,11 @@ import it.davide.mygarage.feature.vehicle.VehicleStage
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import java.time.Clock
 import java.time.LocalDate
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 
 data class VehicleCardData(val vehicle: Vehicle, val km: Int?, val top: ReminderItem?)
@@ -89,6 +96,7 @@ data class GarageState(
     val active: List<VehicleCardData>,
     val archived: List<VehicleCardData>,
     val upcoming: List<ReminderItem>,
+    val banner: BackupBanner,
 )
 
 @HiltViewModel
@@ -96,7 +104,7 @@ class GarageViewModel @Inject constructor(
     vehicles: VehicleRepository,
     odometer: OdometerRepository,
     reminders: ReminderRepository,
-    settings: SettingsRepository,
+    private val settings: SettingsRepository,
     private val clock: Clock,
 ) : ViewModel() {
     val state = combine(
@@ -116,8 +124,15 @@ class GarageViewModel @Inject constructor(
             active = cards.filter { !it.vehicle.archived },
             archived = cards.filter { it.vehicle.archived },
             upcoming = items.filter { !it.vehicle.archived }.take(MAX_UPCOMING),
+            banner = BackupBanner.compute(s, vs, today, clock.zone),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    fun hideBanner() {
+        viewModelScope.launch {
+            settings.update { it.copy(backupBannerHiddenUntil = clock.today().plusDays(BackupBanner.HIDE_DAYS)) }
+        }
+    }
 
     private companion object {
         const val MAX_UPCOMING = 5
@@ -156,6 +171,9 @@ fun GarageScreen(viewModel: GarageViewModel = hiltViewModel()) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            if (s.banner != BackupBanner.NONE) {
+                fullWidth { Banner(s.banner, { nav.go(BackupRoute) }, viewModel::hideBanner) }
+            }
             if (s.active.isEmpty()) {
                 fullWidth {
                     EmptyState(
@@ -291,4 +309,33 @@ private fun CardStatus(top: ReminderItem?, today: LocalDate) {
             overflow = TextOverflow.Ellipsis,
         )
     }
+}
+
+/** Promemoria discreto per l'export, quando è passato troppo tempo dall'ultimo. */
+enum class BackupBanner {
+    NONE, OLD, NEVER;
+
+    companion object {
+        const val MAX_DAYS = 60L
+        const val HIDE_DAYS = 30L
+
+        fun compute(s: AppSettings, vehicles: List<Vehicle>, today: LocalDate, zone: ZoneId): BackupBanner {
+            if (vehicles.isEmpty()) return NONE
+            if (s.backupBannerHiddenUntil != null && today < s.backupBannerHiddenUntil) return NONE
+            // Senza export si conta da quando esiste il primo mezzo.
+            val since = (s.lastExportAt ?: vehicles.minOf { it.createdAt }).atZone(zone).toLocalDate()
+            if (ChronoUnit.DAYS.between(since, today) <= MAX_DAYS) return NONE
+            return if (s.lastExportAt == null) NEVER else OLD
+        }
+    }
+}
+
+@Composable
+private fun Banner(banner: BackupBanner, onOpen: () -> Unit, onDismiss: () -> Unit) {
+    Notice(
+        stringResource(if (banner == BackupBanner.NEVER) R.string.backup_banner_never else R.string.backup_banner),
+        icon = R.drawable.ic_backup,
+        onDismiss = onDismiss,
+        action = { TextButton(onOpen) { Text(stringResource(R.string.backup_banner_action)) } },
+    )
 }

@@ -40,3 +40,8 @@ Formato: data, contesto, scelta, motivo.
 - **2026-11-25 · Grafici.** Vico per le barre impilate e la linea dei consumi; barre orizzontali proprie per categorie e km per anno, perché lì contano etichetta e valore. Ogni grafico ha una descrizione per TalkBack e la spesa anche una tabella.
 - **2026-11-25 · Rifornimento.** Il valore calcolato è quello scritto da più tempo: così correggere un numero aggiorna sempre il campo giusto.
 - **2026-11-25 · `MissingPermission` sugli allarmi esatti.** Soppresso nel codice: `USE_EXACT_ALARM` è nel manifest e `canScheduleExactAlarms()` si controlla prima.
+- **2026-11-25 · Istanti nel CSV.** `creato_il`, `modificato_il` e simili sono istanti ISO-8601 in UTC con i millisecondi: servono uguali al byte per riconoscere un'occorrenza non modificata. Le date restano `AAAA-MM-GG`; in lettura si accetta anche `GG/MM/AAAA`, perché Excel può riscriverle così.
+- **2026-11-25 · Tipi di intervento nel CSV.** Le voci e le scadenze citano la chiave del catalogo (`engine_oil_change`) o l'id del tipo personalizzato: un catalogo più ricco in una versione futura non rompe i vecchi backup.
+- **2026-11-25 · Allegati nuovi copiati prima della transazione.** La SPEC li mette dopo; copiarli prima evita di restare con dati sostituiti e file mancanti se lo spazio finisce. Quelli già presenti si sovrascrivono dopo.
+- **2026-11-25 · Registro notifiche non esportato.** Dopo un import i preavvisi dei giorni passati si danno per già inviati.
+- **2026-11-25 · Allegati con file mancante.** Non entrano nell'export, altrimenti il backup non si potrebbe importare.
