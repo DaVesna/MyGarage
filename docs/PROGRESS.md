@@ -35,3 +35,9 @@ Ogni schermata ha un ViewModel, che sopravvive alla rotazione dello schermo e ti
 ### Per Davide: M3 e M4
 
 Per prendere foto e PDF l'app non chiede permessi: apre il selettore di sistema, e Android le consegna solo i file che scegli. Li copia subito nella sua cartella privata, che le altre app non vedono. Quando apri un PDF con un lettore esterno, gli passa un permesso temporaneo valido solo per quel file (FileProvider).
+
+- **M5 fatta.** Form con modelli, dettaglio, completamento con e senza intervento, proposta di chiusura, revisione automatica, scheda Scadenze e Panoramica. Verificati sull'emulatore l'anniversario dell'assicurazione e la domanda sull'ultima revisione.
+
+### Per Davide: M5
+
+Una "scadenza" è una riga con stato ATTIVA; quando la completi non si modifica, si chiude e ne nasce un'altra. Le due condividono un `series_id`, così l'app sa che sono la stessa ricorrenza e può tornare indietro se cancelli l'intervento. Le regole di calcolo stanno in classi senza Android dentro, provate con test veloci come faresti con PHPUnit.

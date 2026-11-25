@@ -5,7 +5,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -241,8 +241,10 @@ fun DateField(
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
     val interactions = remember { MutableInteractionSource() }
-    val pressed by interactions.collectIsPressedAsState()
-    LaunchedEffect(pressed) { if (pressed) open = true }
+    // Il tocco può durare meno di un frame: si ascolta il rilascio invece dello stato "premuto".
+    LaunchedEffect(interactions) {
+        interactions.interactions.collect { if (it is PressInteraction.Release) open = true }
+    }
     OutlinedTextField(
         value = value?.let(Format::date).orEmpty(),
         onValueChange = {},

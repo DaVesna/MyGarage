@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -95,16 +96,16 @@ fun ReminderRow(
     showVehicle: Boolean = false,
     trailing: @Composable (() -> Unit)? = null,
 ) {
-    val color = urgencyColor(item.state.urgency)
+    val color = statusColor(item.state)
     Row(
         modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 60.dp)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AppIcon(
-            item.state.urgency.icon,
+            item.state.statusIcon,
             Modifier.size(24.dp),
-            contentDescription = stringResource(item.state.urgency.label),
+            contentDescription = stringResource(if (item.state.incomplete) R.string.due_missing else item.state.urgency.label),
             tint = color,
         )
         Spacer(Modifier.width(16.dp))
@@ -132,3 +133,11 @@ fun ReminderRow(
         trailing?.invoke()
     }
 }
+
+/** Una scadenza senza data né km non è "a posto": ha un'icona a parte, che invita a completarla. */
+val ReminderState.statusIcon: Int
+    get() = if (incomplete) R.drawable.ic_help else urgency.icon
+
+@Composable
+fun statusColor(state: ReminderState): Color =
+    if (state.incomplete) MaterialTheme.colorScheme.onSurfaceVariant else urgencyColor(state.urgency)

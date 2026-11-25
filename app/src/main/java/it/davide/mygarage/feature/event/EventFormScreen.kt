@@ -105,7 +105,7 @@ fun EventFormScreen(viewModel: EventFormViewModel = hiltViewModel()) {
             s.date, { v -> if (v != null) viewModel.edit { it.copy(date = v) } }, stringResource(R.string.field_date),
         )
         KmField(
-            s.km, { v -> viewModel.edit { it.copy(km = v) } },
+            s.km, { v -> viewModel.edit { it.copy(km = v, kmTouched = true) } },
             error = if (s.kmError) stringResource(R.string.event_km_error) else null,
             supporting = if (s.kmRequired) null else stringResource(R.string.event_km_optional),
         )

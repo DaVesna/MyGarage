@@ -53,6 +53,8 @@ import it.davide.mygarage.feature.event.AttachmentScreen
 import it.davide.mygarage.feature.event.EventFormScreen
 import it.davide.mygarage.feature.event.EventScreen
 import it.davide.mygarage.feature.garage.GarageScreen
+import it.davide.mygarage.feature.reminder.ReminderFormScreen
+import it.davide.mygarage.feature.reminder.ReminderScreen
 import it.davide.mygarage.feature.settings.SettingsScreen
 import it.davide.mygarage.feature.stats.StatsScreen
 import it.davide.mygarage.feature.vehicle.ReadingsScreen
@@ -116,8 +118,8 @@ fun MyGarageRoot(settings: AppSettings, viewModel: RootViewModel = hiltViewModel
                     composable<EventRoute> { EventScreen() }
                     composable<AttachmentRoute> { AttachmentScreen() }
                     composable<CustomTypesRoute> { CustomTypesScreen() }
-                    composable<ReminderFormRoute> { Pending() }
-                    composable<ReminderRoute> { Pending() }
+                    composable<ReminderFormRoute> { ReminderFormScreen() }
+                    composable<ReminderRoute> { ReminderScreen() }
                     composable<RefuelFormRoute> { Pending() }
                     composable<ComponentFormRoute> { ComponentFormScreen() }
                     composable<ComponentCompareRoute> { ComponentCompareScreen() }

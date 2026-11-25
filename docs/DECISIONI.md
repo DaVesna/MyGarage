@@ -28,3 +28,7 @@ Formato: data, contesto, scelta, motivo.
 - **2026-11-25 · Costo totale.** Finché non lo si tocca segue la somma delle voci; dopo, la somma resta scritta sotto il campo.
 - **2026-11-25 · Filtri dello storico.** I rifornimenti non hanno categoria, officina e voci: quei filtri e la ricerca testuale li nascondono.
 - **2026-11-25 · Menu sviluppatore.** È in `src/debug`; in `src/release` c'è una versione vuota. I suoi testi non sono in `strings.xml` perché non arrivano mai a una build release.
+- **2026-11-25 · Km delle pratiche.** Per un evento con sole voci `PRATICHE` i km partono vuoti invece che precompilati: pagando l'assicurazione si sarebbe salvato l'ultimo km noto come lettura di oggi, falsando la stima.
+- **2026-11-25 · Limiti proposti.** In Tagliando e Personalizzata, scrivendo l'intervallo si propone il primo limite da oggi e dall'ultimo km noto, finché non lo si modifica.
+- **2026-11-25 · "Data o km".** Basta uno dei due limiti per salvare; si può usare la scadenza anche conoscendone uno solo.
+- **2026-11-25 · Scadenze annullate.** Lo stato `ANNULLATA` si imposta dal menu della scadenza, e da lì si riattiva.

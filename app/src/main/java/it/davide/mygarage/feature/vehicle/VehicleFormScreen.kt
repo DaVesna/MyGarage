@@ -20,13 +20,17 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,7 +56,9 @@ import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import it.davide.mygarage.R
 import it.davide.mygarage.core.common.AppMessages
+import it.davide.mygarage.core.common.Format
 import it.davide.mygarage.core.common.Parse
+import it.davide.mygarage.core.data.InspectionService
 import it.davide.mygarage.core.data.VehicleRepository
 import it.davide.mygarage.core.data.nowMillis
 import it.davide.mygarage.core.database.Vehicle
@@ -72,6 +78,7 @@ import it.davide.mygarage.core.designsystem.controlShape
 import it.davide.mygarage.core.designsystem.icon
 import it.davide.mygarage.core.designsystem.label
 import it.davide.mygarage.core.designsystem.parseHexColor
+import it.davide.mygarage.core.domain.ReminderRules
 import it.davide.mygarage.core.model.FuelType
 import it.davide.mygarage.core.model.VehicleType
 import it.davide.mygarage.core.navigation.LocalAppNav
@@ -112,6 +119,9 @@ data class VehicleFormState(
     val dirty: Boolean = false,
     val saving: Boolean = false,
     val savedId: Long? = null,
+    /** Il mezzo è salvato, ma va chiesta la data dell'ultima revisione. */
+    val askInspection: Boolean = false,
+    val done: Boolean = false,
 ) {
     val isNew: Boolean get() = original == null
 }
@@ -120,6 +130,7 @@ data class VehicleFormState(
 class VehicleFormViewModel @Inject constructor(
     savedState: SavedStateHandle,
     private val vehicles: VehicleRepository,
+    private val inspections: InspectionService,
     private val messages: AppMessages,
     private val clock: Clock,
 ) : ViewModel() {
@@ -178,8 +189,27 @@ class VehicleFormViewModel @Inject constructor(
                 labelColor = s.labelColor, notes = s.notes.clean(),
             )
             val savedId = vehicles.save(vehicle, Parse.km(s.currentKm))
-            messages.show(if (s.isNew) R.string.vehicle_added else R.string.vehicle_saved)
-            _state.update { it.copy(savedId = savedId) }
+            val plan = inspections.ensure(savedId)
+            if (plan is ReminderRules.InspectionPlan.Create) {
+                messages.show(R.string.inspection_created, Format.date(plan.dueDate))
+            } else {
+                messages.show(if (s.isNew) R.string.vehicle_added else R.string.vehicle_saved)
+            }
+            val ask = plan == ReminderRules.InspectionPlan.AskLast
+            _state.update { it.copy(savedId = savedId, askInspection = ask, done = !ask) }
+        }
+    }
+
+    /** [lastInspection] null significa "Non lo so": la scadenza nasce senza data, da completare a mano. */
+    fun answerInspection(lastInspection: LocalDate?) {
+        val vehicleId = _state.value.savedId ?: return
+        viewModelScope.launch {
+            if (lastInspection != null) {
+                inspections.createAfter(vehicleId, lastInspection)
+            } else {
+                inspections.create(vehicleId, null)
+            }
+            _state.update { it.copy(askInspection = false, done = true) }
         }
     }
 }
@@ -188,8 +218,8 @@ class VehicleFormViewModel @Inject constructor(
 fun VehicleFormScreen(viewModel: VehicleFormViewModel = hiltViewModel()) {
     val nav = LocalAppNav.current
     val s by viewModel.state.collectAsStateWithLifecycle()
-    LaunchedEffect(s.savedId) {
-        val id = s.savedId ?: return@LaunchedEffect
+    LaunchedEffect(s.done) {
+        val id = s.savedId.takeIf { s.done } ?: return@LaunchedEffect
         if (s.isNew) nav.replace(VehicleRoute(id, tab = if (s.addComponents) TAB_COMPONENTS else 0)) else nav.back()
     }
     FormScaffold(
@@ -228,6 +258,27 @@ fun VehicleFormScreen(viewModel: VehicleFormViewModel = hiltViewModel()) {
             )
         }
     }
+    if (s.askInspection) InspectionDialog(viewModel::answerInspection)
+}
+
+@Composable
+private fun InspectionDialog(onAnswer: (LocalDate?) -> Unit) {
+    var date by remember { mutableStateOf<LocalDate?>(null) }
+    AlertDialog(
+        // La risposta serve per forza: "Non lo so" è la via d'uscita.
+        onDismissRequest = { onAnswer(null) },
+        title = { Text(stringResource(R.string.inspection_ask_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.inspection_ask_text))
+                DateField(date, { date = it }, stringResource(R.string.inspection_ask_date))
+            }
+        },
+        confirmButton = {
+            TextButton({ onAnswer(date) }, enabled = date != null) { Text(stringResource(R.string.inspection_ask_confirm)) }
+        },
+        dismissButton = { TextButton({ onAnswer(null) }) { Text(stringResource(R.string.inspection_ask_unknown)) } },
+    )
 }
 
 @Composable

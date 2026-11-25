@@ -72,6 +72,8 @@ import it.davide.mygarage.core.settings.SettingsRepository
 import it.davide.mygarage.feature.reminder.ReminderItem
 import it.davide.mygarage.feature.reminder.ReminderRow
 import it.davide.mygarage.feature.reminder.reminderSummary
+import it.davide.mygarage.feature.reminder.statusColor
+import it.davide.mygarage.feature.reminder.statusIcon
 import it.davide.mygarage.feature.vehicle.VehicleStage
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -272,9 +274,9 @@ private fun VehicleCard(data: VehicleCardData, today: LocalDate, onClick: () -> 
 @Composable
 private fun CardStatus(top: ReminderItem?, today: LocalDate) {
     val urgency = top?.state?.urgency ?: Urgency.OK
-    val color = urgencyColor(urgency)
+    val color = top?.let { statusColor(it.state) } ?: urgencyColor(urgency)
     Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.Top) {
-        AppIcon(urgency.icon, Modifier.size(18.dp), tint = color)
+        AppIcon(top?.state?.statusIcon ?: urgency.icon, Modifier.size(18.dp), tint = color)
         Spacer(Modifier.width(6.dp))
         val text = if (top == null) {
             stringResource(R.string.garage_nothing_due)

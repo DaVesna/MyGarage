@@ -82,6 +82,8 @@ data class EventFormState(
     val eventId: Long = 0,
     val date: LocalDate = LocalDate.now(),
     val km: String = "",
+    val lastKm: String = "",
+    val kmTouched: Boolean = false,
     val title: String = "",
     val total: String = "",
     val totalTouched: Boolean = false,
@@ -156,10 +158,11 @@ class EventFormViewModel @Inject constructor(
             } else {
                 val reminder = if (route.reminderId != 0L) reminders.get(route.reminderId) else null
                 val type = reminder?.interventionTypeId?.let { catalog.get(it) }
+                val lastKm = odometer.last(route.vehicleId)?.km?.toString().orEmpty()
                 _state.value = EventFormState(
                     loading = false, vehicle = vehicle,
                     date = route.date?.let(LocalDate::parse) ?: clock.today(),
-                    km = odometer.last(route.vehicleId)?.km?.toString().orEmpty(),
+                    km = lastKm, lastKm = lastKm,
                     title = if (reminder != null && type == null) reminder.title else "",
                 )
                 if (type != null) addTypes(listOf(type), markDirty = false)
@@ -211,11 +214,16 @@ class EventFormViewModel @Inject constructor(
     }
 
     fun edit(transform: (EventFormState) -> EventFormState) =
-        _state.update { transform(it).copy(dirty = true, kmError = false, itemsError = false).withSum() }
+        _state.update { transform(it).copy(dirty = true, kmError = false, itemsError = false).withDefaults() }
 
-    /** Finché l'utente non tocca il totale, si propone la somma delle voci. */
-    private fun EventFormState.withSum(): EventFormState =
-        if (totalTouched) this else copy(total = Parse.centsToInput(itemsSum))
+    /**
+     * Valori proposti finché l'utente non li tocca: il totale segue la somma delle voci; i km sono gli ultimi noti,
+     * ma restano vuoti per le sole pratiche, altrimenti un pagamento creerebbe una lettura falsa.
+     */
+    private fun EventFormState.withDefaults(): EventFormState = copy(
+        total = if (totalTouched) total else Parse.centsToInput(itemsSum),
+        km = if (!isNew || kmTouched) km else lastKm.takeIf { kmRequired }.orEmpty(),
+    )
 
     fun addTypes(list: List<InterventionInfo>, markDirty: Boolean = true) {
         viewModelScope.launch {
@@ -223,6 +231,7 @@ class EventFormViewModel @Inject constructor(
             val added = list.filter { it.id !in present }.map { newItem(it) }
             _state.update {
                 it.copy(items = it.items + added, dirty = it.dirty || markDirty, itemsError = false, kmError = false)
+                    .withDefaults()
             }
             _editQueue.update { q -> q + added.filter { it.isComponent }.map { it.key } }
         }

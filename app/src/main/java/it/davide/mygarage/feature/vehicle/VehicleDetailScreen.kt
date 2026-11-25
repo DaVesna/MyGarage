@@ -81,6 +81,7 @@ import it.davide.mygarage.core.navigation.LocalAppNav
 import it.davide.mygarage.core.navigation.ReadingsRoute
 import it.davide.mygarage.core.navigation.RefuelFormRoute
 import it.davide.mygarage.core.navigation.ReminderFormRoute
+import it.davide.mygarage.core.navigation.ReminderRoute
 import it.davide.mygarage.core.navigation.VehicleFormRoute
 import it.davide.mygarage.feature.component.componentsTab
 
@@ -147,8 +148,13 @@ fun VehicleDetailScreen(viewModel: VehicleDetailViewModel = hiltViewModel()) {
                         onEvent = { nav.go(EventRoute(it)) },
                         onRefuel = { nav.go(RefuelFormRoute(s.vehicle.id, it)) },
                     )
-                    TAB_OVERVIEW -> item { EmptyState(R.drawable.ic_event, stringResource(R.string.overview_empty)) }
-                    TAB_REMINDERS -> item { EmptyState(R.drawable.ic_event, stringResource(R.string.reminders_empty)) }
+                    TAB_OVERVIEW -> overviewTab(
+                        s,
+                        onReminder = { nav.go(ReminderRoute(it)) },
+                        onEvent = { nav.go(EventRoute(it)) },
+                        onTab = { tab = it },
+                    )
+                    TAB_REMINDERS -> remindersTab(s) { nav.go(ReminderRoute(it)) }
                     TAB_COMPONENTS -> componentsTab(
                         s,
                         onOpen = { nav.go(ComponentFormRoute(s.vehicle.id, it)) },

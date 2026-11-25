@@ -99,14 +99,14 @@ Spunta i task man mano. Ogni milestone ha criteri di accettazione da verificare 
 
 ## M5 · Scadenze e piani
 
-- [ ] Creazione, modifica ed eliminazione delle scadenze, con i modelli della SPEC §7: Assicurazione, Bollo, Revisione, Tagliando, Personalizzata.
-- [ ] Tipi a data, a km e "data o km". Ricorrenza dalla scadenza o dal completamento.
-- [ ] Revisione calcolata dalla data di prima immatricolazione, e proposta della successiva quando si registra una revisione.
-- [ ] Stati (scaduta, in scadenza, vicina per km, ok) e "Prossimi lavori" basati sull'ultimo km noto.
-- [ ] "Segna come fatto": apre un evento precompilato, chiude la scadenza e genera l'occorrenza successiva. Variante senza intervento (es. bollo pagato).
-- [ ] Quando registro un evento che corrisponde a una scadenza attiva, l'app propone di chiuderla.
-- [ ] Sezione "In arrivo" del Garage e scheda Scadenze del mezzo.
-- [ ] Test esaustivi:
+- [x] Creazione, modifica ed eliminazione delle scadenze, con i modelli della SPEC §7: Assicurazione, Bollo, Revisione, Tagliando, Personalizzata.
+- [x] Tipi a data, a km e "data o km". Ricorrenza dalla scadenza o dal completamento.
+- [x] Revisione calcolata dalla data di prima immatricolazione, e proposta della successiva quando si registra una revisione.
+- [x] Stati (scaduta, in scadenza, vicina per km, ok) e "Prossimi lavori" basati sull'ultimo km noto.
+- [x] "Segna come fatto": apre un evento precompilato, chiude la scadenza e genera l'occorrenza successiva. Variante senza intervento (es. bollo pagato).
+- [x] Quando registro un evento che corrisponde a una scadenza attiva, l'app propone di chiuderla.
+- [x] Sezione "In arrivo" del Garage e scheda Scadenze del mezzo.
+- [x] Test esaustivi:
   - fine mese, anni bisestili, 31 del mese seguito da un mese più corto;
   - "data o km";
   - completamento in anticipo e in ritardo;
