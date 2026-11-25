@@ -616,4 +616,80 @@
     <string name="license_apache">Apache License 2.0</string>
     <string name="license_ofl">SIL Open Font License 1.1</string>
     <string name="license_read">Leggi la licenza</string>
+
+    <!-- Calendario -->
+    <string name="calendar_month">Mese</string>
+    <string name="calendar_list">Elenco</string>
+    <string name="calendar_previous">Mese precedente</string>
+    <string name="calendar_next">Mese successivo</string>
+    <string name="calendar_day_empty">Niente in questo giorno. Tieni premuto il giorno per aggiungere qualcosa.</string>
+    <string name="calendar_list_empty">Niente da mostrare. Cambia i filtri o aggiungi una scadenza.</string>
+    <string name="calendar_create">Aggiungi in questo giorno</string>
+    <string name="calendar_need_vehicle">Aggiungi prima un mezzo dal Garage.</string>
+    <string name="calendar_done">Completata</string>
+    <plurals name="calendar_items">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="many">%1$d elementi</item>
+        <item quantity="other">%1$d elementi</item>
+    </plurals>
+    <string name="filter_reminders">Scadenze</string>
+    <string name="filter_events">Interventi</string>
+    <string name="filter_refuels_short">Rifornimenti</string>
+    <string name="filter_archived">Mostra archiviati</string>
+
+    <!-- Rifornimenti -->
+    <string name="refuel_new">Nuovo rifornimento</string>
+    <string name="refuel_edit">Modifica rifornimento</string>
+    <string name="refuel_register">Registra rifornimento</string>
+    <string name="refuel_save">Salva rifornimento</string>
+    <string name="refuel_registered">Rifornimento registrato</string>
+    <string name="refuel_saved">Rifornimento salvato</string>
+    <string name="refuel_deleted">Rifornimento eliminato</string>
+    <string name="refuel_section_values">Quantità e prezzo</string>
+    <string name="refuel_quantity">Quantità</string>
+    <string name="refuel_price">Prezzo al %1$s</string>
+    <string name="refuel_total">Totale</string>
+    <string name="refuel_computed">Calcolato dagli altri due valori</string>
+    <string name="refuel_values_error">Inserisci due valori tra quantità, prezzo e totale: il terzo si calcola.</string>
+    <string name="refuel_km_error">Inserisci i km: servono per calcolare il consumo.</string>
+    <string name="refuel_full">Pieno</string>
+    <string name="refuel_full_hint">Il consumo si calcola tra un pieno e l’altro.</string>
+    <string name="refuel_missed">Il precedente non è registrato</string>
+    <string name="refuel_missed_hint">Questo tratto non entra nel calcolo del consumo.</string>
+    <string name="refuel_station">Distributore</string>
+    <string name="refuel_delete_title">Eliminare il rifornimento?</string>
+    <string name="refuel_delete_text">Verrà eliminata anche la sua lettura km. Non si può annullare.</string>
+    <string name="refuel_delete_confirm">Elimina rifornimento</string>
+    <string name="unit_km_kg">km/kg</string>
+    <string name="unit_kwh_100km">kWh/100 km</string>
+    <string name="fuel_average">Consumo medio</string>
+    <string name="fuel_last">Ultimo consumo</string>
+    <string name="fuel_spend_year">Spesa carburante nel %1$d</string>
+    <string name="fuel_need_two">Servono almeno due pieni.</string>
+    <string name="fuel_bifuel_notice">Il mezzo usa due carburanti: i consumi sono indicativi.</string>
+    <string name="fuel_chart">Consumo nel tempo</string>
+    <string name="fuel_chart_description">%1$s, %2$d valori. Ultimo: %3$s.</string>
+    <string name="fuel_list">Rifornimenti</string>
+
+    <!-- Statistiche -->
+    <string name="stats_all_vehicles">Tutti i mezzi</string>
+    <string name="stats_last_12">Ultimi 12 mesi</string>
+    <string name="stats_all_time">Tutto</string>
+    <string name="stats_total">Spesa totale</string>
+    <string name="stats_cost_per_km">Costo al km</string>
+    <string name="stats_euro_per_km">%1$s €/km</string>
+    <string name="stats_cost_need">Servono una spesa e due letture km.</string>
+    <string name="stats_indicative">Indicativo, solo %1$s</string>
+    <string name="stats_maintenance">Manutenzione</string>
+    <string name="stats_fuel">Carburante</string>
+    <string name="stats_spend_time">Spesa nel tempo</string>
+    <string name="stats_spend_description">Spesa nel tempo. Manutenzione %1$s, carburante %2$s.</string>
+    <string name="stats_spend_empty">Nessuna spesa in questo periodo. Registra il costo di un intervento o un rifornimento.</string>
+    <string name="stats_show_table">Mostra la tabella</string>
+    <string name="stats_hide_table">Nascondi la tabella</string>
+    <string name="stats_by_category">Spesa per categoria</string>
+    <string name="stats_category_empty">Nessun intervento con un costo in questo periodo.</string>
+    <string name="stats_km_year">Km per anno</string>
+    <string name="stats_components">Durata dei componenti</string>
+    <string name="stats_components_empty">Quando sostituirai un componente, qui vedrai quanto è durato.</string>
 </resources>

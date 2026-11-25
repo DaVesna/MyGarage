@@ -219,6 +219,7 @@ fun <T> MenuChip(
     selected: T?,
     options: List<T>,
     label: @Composable (T) -> String,
+    showAll: Boolean = true,
     onSelect: (T?) -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
@@ -231,13 +232,15 @@ fun <T> MenuChip(
             shape = controlShape,
         )
         DropdownMenu(open, { open = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.filter_all)) },
-                onClick = {
-                    onSelect(null)
-                    open = false
-                },
-            )
+            if (showAll) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.filter_all)) },
+                    onClick = {
+                        onSelect(null)
+                        open = false
+                    },
+                )
+            }
             options.forEach { o ->
                 DropdownMenuItem(
                     text = { Text(label(o)) },

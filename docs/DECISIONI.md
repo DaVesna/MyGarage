@@ -35,3 +35,8 @@ Formato: data, contesto, scelta, motivo.
 - **2026-11-25 · Registro prima della notifica.** Le chiavi si scrivono prima di mostrare la notifica: in caso di errore è meglio un avviso in meno che lo stesso avviso due volte. Senza permesso non si scrive nulla, così gli avvisi ripartono quando lo si concede.
 - **2026-11-25 · Worker un'ora dopo l'allarme.** Il WorkManager da 24 h parte sfasato di un'ora: se l'allarme ha funzionato, il registro lo rende innocuo.
 - **2026-11-25 · Ora del controllo.** Ogni controllo prima dell'orario scelto non notifica nulla, nemmeno dopo un riavvio notturno.
+- **2026-11-25 · M7, M8 e M9 in un commit.** Calendario, rifornimenti e statistiche condividono componenti (righe, riquadri, grafici): scritte e verificate insieme.
+- **2026-11-25 · Calendario.** Libreria kizitonwose per il mese. Si mostrano le scadenze attive e quelle completate; non quelle annullate. "Nessun mezzo scelto" nei filtri significa tutti.
+- **2026-11-25 · Grafici.** Vico per le barre impilate e la linea dei consumi; barre orizzontali proprie per categorie e km per anno, perché lì contano etichetta e valore. Ogni grafico ha una descrizione per TalkBack e la spesa anche una tabella.
+- **2026-11-25 · Rifornimento.** Il valore calcolato è quello scritto da più tempo: così correggere un numero aggiorna sempre il campo giusto.
+- **2026-11-25 · `MissingPermission` sugli allarmi esatti.** Soppresso nel codice: `USE_EXACT_ALARM` è nel manifest e `canScheduleExactAlarms()` si controlla prima.

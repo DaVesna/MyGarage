@@ -63,7 +63,6 @@ import it.davide.mygarage.core.designsystem.AppIcon
 import it.davide.mygarage.core.designsystem.AppIconButton
 import it.davide.mygarage.core.designsystem.AppTopBar
 import it.davide.mygarage.core.designsystem.ConfirmDialog
-import it.davide.mygarage.core.designsystem.EmptyState
 import it.davide.mygarage.core.designsystem.LocalAppStyle
 import it.davide.mygarage.core.designsystem.Notice
 import it.davide.mygarage.core.designsystem.Odometer
@@ -84,6 +83,7 @@ import it.davide.mygarage.core.navigation.ReminderFormRoute
 import it.davide.mygarage.core.navigation.ReminderRoute
 import it.davide.mygarage.core.navigation.VehicleFormRoute
 import it.davide.mygarage.feature.component.componentsTab
+import it.davide.mygarage.feature.refuel.fuelTab
 
 private val tabs = listOf(
     R.string.vehicle_tab_overview, R.string.vehicle_tab_history, R.string.vehicle_tab_reminders,
@@ -161,7 +161,7 @@ fun VehicleDetailScreen(viewModel: VehicleDetailViewModel = hiltViewModel()) {
                         onAdd = { k, sl -> nav.go(ComponentFormRoute(s.vehicle.id, kind = k.name, slot = sl.name)) },
                         onCompare = { k, sl -> nav.go(ComponentCompareRoute(s.vehicle.id, k.name, sl.name)) },
                     )
-                    else -> item { EmptyState(R.drawable.ic_local_gas_station, stringResource(R.string.fuel_empty)) }
+                    else -> fuelTab(s) { nav.go(RefuelFormRoute(s.vehicle.id, it)) }
                 }
             }
         }

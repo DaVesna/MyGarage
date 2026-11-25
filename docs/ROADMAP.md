@@ -137,29 +137,29 @@ Spunta i task man mano. Ogni milestone ha criteri di accettazione da verificare 
 
 ## M7 · Calendario
 
-- [ ] Vista mese con gli indicatori colorati per mezzo e l'agenda del giorno selezionato.
-- [ ] Vista elenco cronologica (passato e futuro) e pulsante "Oggi".
-- [ ] Filtri per mezzo e per tipo (scadenze, interventi, rifornimenti; rifornimenti spenti di default).
-- [ ] Tocco su un elemento: apre il dettaglio. Pressione lunga su un giorno: crea una scadenza o un intervento in quella data.
+- [x] Vista mese con gli indicatori colorati per mezzo e l'agenda del giorno selezionato.
+- [x] Vista elenco cronologica (passato e futuro) e pulsante "Oggi".
+- [x] Filtri per mezzo e per tipo (scadenze, interventi, rifornimenti; rifornimenti spenti di default).
+- [x] Tocco su un elemento: apre il dettaglio. Pressione lunga su un giorno: crea una scadenza o un intervento in quella data.
 
 **Criteri:** con più mezzi, i colori e i filtri sono coerenti con il Garage; la settimana inizia di lunedì.
 
 ## M8 · Rifornimenti e consumi
 
-- [ ] Form rifornimento (SPEC §10), con calcolo automatico del terzo valore tra prezzo unitario, quantità e totale.
-- [ ] Carburanti proposti in base all'alimentazione del mezzo; unità L, kg e kWh.
-- [ ] Calcolo dei consumi pieno-pieno, con gestione del "rifornimento precedente non registrato". Unità km/l o l/100 km scelta nelle Impostazioni.
-- [ ] Scheda Consumi: media, ultimo valore, elenco, grafico nel tempo.
-- [ ] Test del calcolo dei consumi, inclusi i rifornimenti parziali e i bifuel.
+- [x] Form rifornimento (SPEC §10), con calcolo automatico del terzo valore tra prezzo unitario, quantità e totale.
+- [x] Carburanti proposti in base all'alimentazione del mezzo; unità L, kg e kWh.
+- [x] Calcolo dei consumi pieno-pieno, con gestione del "rifornimento precedente non registrato". Unità km/l o l/100 km scelta nelle Impostazioni.
+- [x] Scheda Consumi: media, ultimo valore, elenco, grafico nel tempo.
+- [x] Test del calcolo dei consumi, inclusi i rifornimenti parziali e i bifuel.
 
 **Criteri:** con 3 pieni e un parziale in mezzo, il consumo coincide con il calcolo fatto a mano.
 
 ## M9 · Statistiche
 
-- [ ] Selettore del mezzo (tutti o uno solo) e del periodo (ultimi 12 mesi, anno, tutto).
-- [ ] Indicatori e grafici della SPEC §11; km per anno calcolati con interpolazione.
-- [ ] Stati vuoti e "dati insufficienti" chiari.
-- [ ] Test sull'interpolazione dei km e sul costo al km.
+- [x] Selettore del mezzo (tutti o uno solo) e del periodo (ultimi 12 mesi, anno, tutto).
+- [x] Indicatori e grafici della SPEC §11; km per anno calcolati con interpolazione.
+- [x] Stati vuoti e "dati insufficienti" chiari.
+- [x] Test sull'interpolazione dei km e sul costo al km.
 
 **Criteri:** i totali di spesa coincidono con la somma degli eventi e dei rifornimenti del periodo.
 

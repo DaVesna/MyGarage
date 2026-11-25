@@ -52,6 +52,7 @@ import it.davide.mygarage.feature.event.EventFormScreen
 import it.davide.mygarage.feature.event.EventScreen
 import it.davide.mygarage.feature.garage.GarageScreen
 import it.davide.mygarage.feature.onboarding.OnboardingScreen
+import it.davide.mygarage.feature.refuel.RefuelFormScreen
 import it.davide.mygarage.feature.reminder.ReminderFormScreen
 import it.davide.mygarage.feature.reminder.ReminderScreen
 import it.davide.mygarage.feature.settings.LicensesScreen
@@ -147,7 +148,7 @@ fun MyGarageRoot(
                     composable<CustomTypesRoute> { CustomTypesScreen() }
                     composable<ReminderFormRoute> { ReminderFormScreen() }
                     composable<ReminderRoute> { ReminderScreen() }
-                    composable<RefuelFormRoute> { Pending() }
+                    composable<RefuelFormRoute> { RefuelFormScreen() }
                     composable<ComponentFormRoute> { ComponentFormScreen() }
                     composable<ComponentCompareRoute> { ComponentCompareScreen() }
                     composable<BackupRoute> { Pending() }

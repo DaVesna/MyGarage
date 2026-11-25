@@ -47,3 +47,9 @@ Una "scadenza" è una riga con stato ATTIVA; quando la completi non si modifica,
 ### Per Davide: M6
 
 Android non lascia girare un programma in sottofondo come un cron. L'app chiede al sistema una sveglia esatta (AlarmManager) alle 9:00: il sistema sveglia il processo per pochi secondi, l'app controlla e torna a dormire. Un secondo meccanismo (WorkManager) fa da riserva. Una tabella segna cosa è già partito, così due sveglie non danno due avvisi.
+
+- **M7, M8 e M9 fatte.** Calendario mese ed elenco con filtri e pressione lunga; rifornimenti con terzo valore calcolato, consumi e grafico; statistiche con selettori, indicatori, grafici e tabelle. Provate sull'emulatore con i dati di prova.
+
+### Per Davide: M7, M8 e M9
+
+Queste schermate non salvano niente di proprio: sono "viste" calcolate ogni volta dagli stessi dati. Il codice che somma, interpola e raggruppa è fatto di funzioni pure (stessi dati, stesso risultato), quindi si può provare con i test senza aprire l'app. Quando aggiungi un intervento, i flussi del database fanno ricalcolare da soli calendario e statistiche.

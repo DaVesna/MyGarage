@@ -1,5 +1,6 @@
 package it.davide.mygarage.core.notifications
 
+import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -52,6 +53,7 @@ class DailyScheduler @Inject constructor(
     private val settings: SettingsRepository,
     private val clock: Clock,
 ) {
+    @SuppressLint("MissingPermission") // USE_EXACT_ALARM è nel manifest e il permesso si verifica qui sotto.
     suspend fun schedule() {
         val time = settings.current().notificationTime
         val next = nextRun(LocalDateTime.now(clock), time).atZone(clock.zone)
