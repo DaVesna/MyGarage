@@ -21,18 +21,18 @@ Spunta i task man mano. Ogni milestone ha criteri di accettazione da verificare 
 
 ## M1 · Database e dominio
 
-- [ ] Entità Room, DAO e relazioni come da SPEC §15. Schema v1 esportato.
-- [ ] Un repository per ogni area.
-- [ ] Catalogo:
+- [x] Entità Room, DAO e relazioni come da SPEC §15. Schema v1 esportato.
+- [x] Un repository per ogni area.
+- [x] Catalogo:
   - conversione della lista SPEC §16 in `assets/catalog/it.json`, con chiave stabile, nome, categoria, mezzi, tipo di componente, slot e sinonimi;
   - seed delle categorie;
   - tipi personalizzati in tabella.
-- [ ] Ricerca nel catalogo, a livello di dominio:
+- [x] Ricerca nel catalogo, a livello di dominio:
   - non distingue maiuscole e accenti;
   - cerca su nome e sinonimi;
   - filtra per tipo di mezzo;
   - ordina per pertinenza (inizio del nome > parola nel nome > sinonimo), poi per uso recente.
-- [ ] Test dei DAO (Robolectric) e della ricerca. Esempi da verificare:
+- [x] Test dei DAO (Robolectric) e della ricerca. Esempi da verificare:
   - "pastiglie" trova le pastiglie anteriori e posteriori;
   - "gomme" trova i pneumatici adatti al tipo di mezzo;
   - "catena" non compare per un'auto.

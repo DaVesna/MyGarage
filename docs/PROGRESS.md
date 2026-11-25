@@ -17,3 +17,9 @@ Ambiente **A, Windows nativo** (`uname -s` = MINGW64_NT).
 ### Per Davide: M0
 
 Un'app Compose disegna l'interfaccia con funzioni Kotlin annotate `@Composable`: quando cambia un dato, Android richiama solo le funzioni che lo usano. È come avere un template PHP che si rigenera da solo, pezzo per pezzo, a ogni modifica. Tema e stile sono dati come gli altri, letti da DataStore (un piccolo file di impostazioni): per questo cambiano senza riavviare.
+
+- **M1 fatta.** Entità, DAO, repository, catalogo (175 voci) e ricerca. È già scritta e testata anche la logica pura delle milestone successive: km, componenti, scadenze, pianificazione notifiche, consumi, statistiche. 80 test verdi. Schema v1 in `app/schemas`.
+
+### Per Davide: M1
+
+Room è il livello sopra SQLite, un po' come Doctrine o Eloquent: le tabelle sono classi (`@Entity`) e le query stanno nei DAO, controllate già in compilazione. Una query può restituire un `Flow`: quando la tabella cambia, il risultato si aggiorna da solo e la schermata si ridisegna, senza ricaricare nulla a mano.

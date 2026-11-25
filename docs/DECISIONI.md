@@ -9,3 +9,14 @@ Formato: data, contesto, scelta, motivo.
 - **2026-11-25 · `dataExtractionRules` che esclude tutto.** Con `allowBackup=false` il trasferimento tra dispositivi può restare attivo su Android 12+: i dati si spostano solo con l'export dell'app.
 - **2026-11-25 · Entità Room usate anche come modelli di dominio.** Sono data class senza logica: duplicarle avrebbe aggiunto solo conversioni. La logica sta comunque in classi pure.
 - **2026-11-25 · Lint `UnusedResources` durante lo sviluppo.** Le icone si importano in blocco; quelle inutilizzate si tolgono in M11.
+- **2026-11-25 · Categorie come enum.** La SPEC §15 non prevede una tabella per le categorie: sono un enum, con i nomi in `strings.xml`. Il "seed" riguarda quindi i 175 tipi di intervento, allineati al JSON a ogni avvio.
+- **2026-11-25 · Contatori d'uso ricavati.** `use_count` e `last_used_at` si ricalcolano dagli eventi dopo ogni salvataggio, eliminazione e import: non possono disallinearsi.
+- **2026-11-25 · Ricerca "catena" su un'auto.** Restano "Catena distribuzione" e "Tendicatena distribuzione", che la SPEC §16 prevede per le auto. Le voci della catena di trasmissione non compaiono.
+- **2026-11-25 · Tipi personalizzati per tutti i mezzi.** Alla creazione si sceglie solo la categoria, quindi valgono per "AMSF".
+- **2026-11-25 · Una lettura km per ogni evento e rifornimento.** Non si condividono tra eventi diversi; il controllo "non usata da altro" resta per i dati importati a mano.
+- **2026-11-25 · Sostituzioni registrate a posteriori.** La SPEC non le cita, ma chi ricopia vecchie fatture le inserisce in ordine sparso: il periodo si colloca al suo posto nella storia della posizione, senza toccare il componente montato oggi.
+- **2026-11-25 · Preavvisi.** Se il telefono era spento si recupera solo il preavviso più recente. Non partono quelli il cui giorno precede la creazione della scadenza. Al massimo una notifica al giorno per scadenza.
+- **2026-11-25 · Richiesta km.** Si ripete ogni N giorni, non ogni giorno: la SPEC la chiama "periodica" e la frequenza è un'impostazione.
+- **2026-11-25 · Spesa per categoria con una sola voce senza costo.** Il totale va alla categoria di quella voce, perché non c'è nulla da ripartire. "Non ripartito" resta per gli eventi con più voci.
+- **2026-11-25 · Periodo parziale.** La fine del periodo si limita a oggi: altrimenti l'anno in corso sarebbe sempre segnalato come parziale.
+- **2026-11-25 · Scadenza da completare.** La risposta "Non lo so" sull'ultima revisione crea una scadenza attiva senza data, mostrata come "Data da inserire" e in fondo all'ordine di urgenza.
