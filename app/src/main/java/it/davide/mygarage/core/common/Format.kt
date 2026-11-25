@@ -12,6 +12,9 @@ import kotlin.math.abs
 object Format {
     val locale: Locale = Locale.ITALY
 
+    // Crearlo costa: nelle liste lunghe si formatta una riga per importo. Non è thread-safe, quindi uno per thread.
+    private val currency = ThreadLocal.withInitial { NumberFormat.getCurrencyInstance(locale) }
+
     private val dayMonthYear = DateTimeFormatter.ofPattern("d MMM yyyy", locale)
     private val dayMonth = DateTimeFormatter.ofPattern("d MMM", locale)
     private val monthYear = DateTimeFormatter.ofPattern("MMMM yyyy", locale)
@@ -33,7 +36,7 @@ object Format {
     fun km(value: Long): String = "${integer(value)} km"
 
     fun money(cents: Long): String =
-        NumberFormat.getCurrencyInstance(locale).format(BigDecimal.valueOf(cents, 2))
+        currency.get()!!.format(BigDecimal.valueOf(cents, 2))
 
     /** Prezzo unitario in millesimi: "1,849 €". */
     fun unitPrice(milli: Long): String = "${decimal(milli / 1000.0, 3)} €"

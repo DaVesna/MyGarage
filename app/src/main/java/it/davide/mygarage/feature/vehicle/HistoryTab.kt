@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -152,23 +153,21 @@ fun LazyListScope.historyTab(
             )
         }
     }
-    entries.forEach { entry ->
-        item(key = entry.key) {
-            when (entry) {
-                is HistoryEntry.Year -> Text(
-                    entry.year.toString(),
-                    Modifier.padding(start = 16.dp, top = 16.dp),
-                    style = MaterialTheme.typography.titleLarge,
-                )
-                is HistoryEntry.Month -> Text(
-                    Format.monthName(entry.date).replaceFirstChar { it.uppercase() },
-                    Modifier.padding(start = 16.dp, top = 10.dp, bottom = 2.dp),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                is HistoryEntry.Event -> EventRow(entry.event, s.types, { onEvent(entry.event.event.id) })
-                is HistoryEntry.Fuel -> RefuelRow(entry.refuel, { onRefuel(entry.refuel.refuel.id) })
-            }
+    items(entries, key = { it.key }, contentType = { it::class }) { entry ->
+        when (entry) {
+            is HistoryEntry.Year -> Text(
+                entry.year.toString(),
+                Modifier.padding(start = 16.dp, top = 16.dp),
+                style = MaterialTheme.typography.titleLarge,
+            )
+            is HistoryEntry.Month -> Text(
+                Format.monthName(entry.date).replaceFirstChar { it.uppercase() },
+                Modifier.padding(start = 16.dp, top = 10.dp, bottom = 2.dp),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            is HistoryEntry.Event -> EventRow(entry.event, s.types, { onEvent(entry.event.event.id) })
+            is HistoryEntry.Fuel -> RefuelRow(entry.refuel, { onRefuel(entry.refuel.refuel.id) })
         }
     }
 }

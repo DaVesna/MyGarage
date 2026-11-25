@@ -178,13 +178,13 @@ Spunta i task man mano. Ogni milestone ha criteri di accettazione da verificare 
 
 ## M11 · Rifinitura e qualità
 
-- [ ] Passata di design su tutte le schermate (SPEC §14), con screenshot nelle 4 combinazioni di stile e tema.
-- [ ] Icona adattiva originale, con livello monocromatico per le icone a tema.
-- [ ] Animazione del contachilometri, disattivata quando è attivo "riduci animazioni".
-- [ ] Accessibilità: contentDescription, target da 48 dp, contrasto AA, font al 130% e al 200% senza testo tagliato.
-- [ ] Rilettura di tutte le stringhe secondo le regole di scrittura (SPEC §14).
-- [ ] Prestazioni: liste fluide con 500 eventi di prova (solo debug).
-- [ ] Lint pulito e nessun TODO aperto non tracciato.
+- [x] Passata di design su tutte le schermate (SPEC §14), con screenshot nelle 4 combinazioni di stile e tema.
+- [x] Icona adattiva originale, con livello monocromatico per le icone a tema.
+- [x] Animazione del contachilometri, disattivata quando è attivo "riduci animazioni".
+- [x] Accessibilità: contentDescription, target da 48 dp, contrasto AA, font al 130% e al 200% senza testo tagliato.
+- [x] Rilettura di tutte le stringhe secondo le regole di scrittura (SPEC §14).
+- [x] Prestazioni: liste fluide con 500 eventi di prova (solo debug).
+- [x] Lint pulito e nessun TODO aperto non tracciato.
 
 ## M12 · Release 1.0.0
 

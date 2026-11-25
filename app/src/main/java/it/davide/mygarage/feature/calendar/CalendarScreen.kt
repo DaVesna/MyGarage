@@ -315,7 +315,6 @@ private fun DayCell(
         ) {
             Text(
                 day.date.dayOfMonth.toString(),
-                // Il numero sta in un cerchio fisso: oltre una certa scala non cresce più.
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp).tabular(),
                 fontWeight = if (isToday) FontWeight.Bold else null,
                 color = if (selected && inMonth) scheme.onPrimary else scheme.onSurface,

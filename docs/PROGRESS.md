@@ -59,3 +59,9 @@ Queste schermate non salvano niente di proprio: sono "viste" calcolate ogni volt
 ### Per Davide: M10
 
 L'app non vede le cartelle del telefono: per salvare il backup apre il selettore di sistema (Storage Access Framework), tu scegli dove e lei riceve il permesso di scrivere solo quel file. L'import lavora in una transazione, come in MySQL: o entra tutto o non cambia niente. I CSV si aprono in Excel con un doppio clic.
+
+- **M11 fatta.** Screenshot nelle 4 combinazioni di stile e tema, testo al 130% e al 200%, test su contrasto e daltonismo, anteprime, icone inutilizzate tolte, lista da 500 interventi alleggerita. Resta il solo warning lint `GradleDependency`, motivato in DECISIONI.
+
+### Per Davide: M11
+
+Su Android l'utente può ingrandire il testo di sistema fino al doppio: le misure dei caratteri sono in `sp`, che seguono quella scelta, mentre gli spazi sono in `dp`, che non cambiano. Per questo ogni schermata è stata provata anche al 200%. I colori sono controllati da un test: se un domani ne cambi uno e il contrasto scende sotto la soglia, la build se ne accorge.

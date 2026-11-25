@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -162,7 +163,8 @@ fun GarageScreen(viewModel: GarageViewModel = hiltViewModel()) {
     ) { padding ->
         val s = state ?: return@Scaffold
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(164.dp),
+            // Con il testo molto grande due colonne spezzerebbero le parole.
+            columns = GridCells.Adaptive(if (LocalDensity.current.fontScale > 1.5f) 300.dp else 164.dp),
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 start = 16.dp, end = 16.dp,

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -28,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -158,7 +156,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                     stringResource(R.string.licenses_title), icon = R.drawable.ic_code, onClick = { nav.go(LicensesRoute) },
                 )
             }
-            if (DevTools.AVAILABLE) DevSection()
+            DevTools.Section()
         }
     }
 }
@@ -408,13 +406,3 @@ private fun KmSection(
     }
 }
 
-/** Solo build debug: i testi non passano da strings.xml perché non arrivano mai in release. */
-@Composable
-private fun DevSection() {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    Column(Modifier.padding(horizontal = 16.dp)) {
-        ListRow("Carica dati di prova", onClick = { scope.launch { DevTools.loadSample(context) } })
-        ListRow("Carica 500 interventi", onClick = { scope.launch { DevTools.loadBulk(context) } })
-    }
-}

@@ -62,4 +62,3 @@ data class ComponentFormRoute(
 
 @Serializable data object LicensesRoute
 
-@Serializable data object DevRoute

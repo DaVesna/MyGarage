@@ -45,3 +45,6 @@ Formato: data, contesto, scelta, motivo.
 - **2026-11-25 · Allegati nuovi copiati prima della transazione.** La SPEC li mette dopo; copiarli prima evita di restare con dati sostituiti e file mancanti se lo spazio finisce. Quelli già presenti si sovrascrivono dopo.
 - **2026-11-25 · Registro notifiche non esportato.** Dopo un import i preavvisi dei giorni passati si danno per già inviati.
 - **2026-11-25 · Allegati con file mancante.** Non entrano nell'export, altrimenti il backup non si potrebbe importare.
+- **2026-11-25 · Superfici dello stile Sportivo.** Alcune superfici derivate sono state schiarite (tema chiaro) o scurite (tema scuro): il rosso d'errore e il rosso primario, usati come testo nei dialog, erano sotto 4,5:1. Un test controlla contrasto AA e distinguibilità delle serie dei grafici anche con daltonismo.
+- **2026-11-25 · Testo molto grande.** Le quattro voci della barra in basso crescono fino a 1,15: oltre si taglierebbero. Sopra 1,5 il Garage passa a una colonna.
+- **2026-11-25 · Anteprime Compose.** Le `@Preview` dei componenti nelle quattro combinazioni stanno in `src/debug/.../Previews.kt`: non finiscono nell'APK.

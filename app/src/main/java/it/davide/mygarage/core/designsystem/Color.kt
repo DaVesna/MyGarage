@@ -115,10 +115,10 @@ val SportivoLight: ColorScheme = lightColorScheme(
     surfaceBright = Color(0xFFFFFFFF),
     surfaceDim = Color(0xFFD6D6D8),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFEDEDED),
-    surfaceContainer = Color(0xFFE8E8E9),
-    surfaceContainerHigh = Color(0xFFE2E2E3),
-    surfaceContainerHighest = Color(0xFFDCDCDE),
+    surfaceContainerLow = Color(0xFFEFEFEF),
+    surfaceContainer = Color(0xFFECECED),
+    surfaceContainerHigh = Color(0xFFE9E9EA),
+    surfaceContainerHighest = Color(0xFFE2E2E4),
 )
 
 val SportivoDark: ColorScheme = darkColorScheme(
@@ -154,9 +154,9 @@ val SportivoDark: ColorScheme = darkColorScheme(
     surfaceDim = Color(0xFF17191C),
     surfaceContainerLowest = Color(0xFF121416),
     surfaceContainerLow = Color(0xFF202327),
-    surfaceContainer = Color(0xFF262A2E),
-    surfaceContainerHigh = Color(0xFF2E3237),
-    surfaceContainerHighest = Color(0xFF383D42),
+    surfaceContainer = Color(0xFF24282C),
+    surfaceContainerHigh = Color(0xFF282C30),
+    surfaceContainerHighest = Color(0xFF32373C),
 )
 
 /** Colori di stato, uguali nei due stili. Vanno sempre accompagnati da icona e testo. */

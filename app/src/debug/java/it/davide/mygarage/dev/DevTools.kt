@@ -1,6 +1,13 @@
 package it.davide.mygarage.dev
 
 import android.content.Context
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -18,6 +25,7 @@ import it.davide.mygarage.core.data.VehicleRepository
 import it.davide.mygarage.core.database.Refuel
 import it.davide.mygarage.core.database.Reminder
 import it.davide.mygarage.core.database.Vehicle
+import it.davide.mygarage.core.designsystem.ListRow
 import it.davide.mygarage.core.domain.RefuelMath
 import it.davide.mygarage.core.model.Execution
 import it.davide.mygarage.core.model.Fuel
@@ -28,12 +36,22 @@ import it.davide.mygarage.core.model.ReminderKind
 import it.davide.mygarage.core.model.ReminderTemplate
 import it.davide.mygarage.core.model.Season
 import it.davide.mygarage.core.model.VehicleType
+import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 
 /** Strumenti di prova, presenti solo nella build debug. */
 object DevTools {
-    const val AVAILABLE = true
+    /** Voci del menu sviluppatore, in fondo alle Impostazioni. */
+    @Composable
+    fun Section() {
+        val context = LocalContext.current
+        val scope = rememberCoroutineScope()
+        Column(Modifier.padding(horizontal = 16.dp)) {
+            ListRow("Carica dati di prova", onClick = { scope.launch { loadSample(context) } })
+            ListRow("Carica 500 interventi", onClick = { scope.launch { loadBulk(context) } })
+        }
+    }
 
     @EntryPoint
     @InstallIn(SingletonComponent::class)
@@ -49,7 +67,7 @@ object DevTools {
 
     private fun deps(context: Context) = EntryPointAccessors.fromApplication(context.applicationContext, Deps::class.java)
 
-    suspend fun loadSample(context: Context) {
+    private suspend fun loadSample(context: Context) {
         val d = deps(context)
         val today = LocalDate.now()
         suspend fun type(key: String) = d.catalog().byKey(key)!!.id
@@ -156,7 +174,7 @@ object DevTools {
     }
 
     /** 500 interventi su un mezzo a parte, per provare la fluidità delle liste. */
-    suspend fun loadBulk(context: Context) {
+    private suspend fun loadBulk(context: Context) {
         val d = deps(context)
         val now = Instant.now()
         val id = d.vehicles().save(
