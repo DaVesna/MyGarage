@@ -4,18 +4,18 @@ Spunta i task man mano. Ogni milestone ha criteri di accettazione da verificare 
 
 ## M0 · Fondamenta
 
-- [ ] Riconosci l'ambiente (A Windows o B VM Linux, vedi CLAUDE.md). Verifica la build del progetto generato dal wizard, il JDK, l'SDK e l'emulatore; in ambiente B installa tu l'SDK e crea l'AVD. Annota in PROGRESS cosa hai trovato.
-- [ ] `.gitignore` (build, `local.properties`, `keystore.properties`, `*.jks`, `dist/`, `tmp/`, file IDE personali) e `.gitattributes`.
-- [ ] Version catalog con tutte le dipendenze dello stack; KSP, Hilt, Room e serialization configurati.
-- [ ] Configurazione base: `applicationId it.davide.mygarage`, nome visualizzato "MyGarage", `minSdk 33`, target e compile alla più alta API stabile.
-- [ ] Struttura dei package per feature, come da CLAUDE.md.
-- [ ] Design system base in `core.designsystem` (SPEC §14):
+- [x] Riconosci l'ambiente (A Windows o B VM Linux, vedi CLAUDE.md). Verifica la build del progetto generato dal wizard, il JDK, l'SDK e l'emulatore; in ambiente B installa tu l'SDK e crea l'AVD. Annota in PROGRESS cosa hai trovato.
+- [x] `.gitignore` (build, `local.properties`, `keystore.properties`, `*.jks`, `dist/`, `tmp/`, file IDE personali) e `.gitattributes`.
+- [x] Version catalog con tutte le dipendenze dello stack; KSP, Hilt, Room e serialization configurati.
+- [x] Configurazione base: `applicationId it.davide.mygarage`, nome visualizzato "MyGarage", `minSdk 33`, target e compile alla più alta API stabile.
+- [x] Struttura dei package per feature, come da CLAUDE.md.
+- [x] Design system base in `core.designsystem` (SPEC §14):
   - font Barlow e Barlow Semi Condensed in `res/font`, con la licenza OFL;
   - due stili, ciascuno in tema chiaro e scuro;
   - forme, tipografia e colori di stato.
-- [ ] Tema e stile salvati in DataStore e applicati in tempo reale.
-- [ ] Navigazione con barra in basso (Garage, Calendario, Statistiche, Impostazioni) e schermate vuote con il loro stato vuoto.
-- [ ] Creazione di `docs/PROGRESS.md` e `docs/DECISIONI.md`.
+- [x] Tema e stile salvati in DataStore e applicati in tempo reale.
+- [x] Navigazione con barra in basso (Garage, Calendario, Statistiche, Impostazioni) e schermate vuote con il loro stato vuoto.
+- [x] Creazione di `docs/PROGRESS.md` e `docs/DECISIONI.md`.
 
 **Criteri:** la build è verde e l'app si avvia sull'emulatore. Cambiando tema e stile dalle Impostazioni, l'aspetto cambia subito e resta uguale dopo il riavvio.
 
