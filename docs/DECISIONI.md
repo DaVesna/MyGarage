@@ -50,3 +50,4 @@ Formato: data, contesto, scelta, motivo.
 - **2026-11-25 · Anteprime Compose.** Le `@Preview` dei componenti nelle quattro combinazioni stanno in `src/debug/.../Previews.kt`: non finiscono nell'APK.
 - **2026-11-25 · Permessi della release.** Oltre a quelli della SPEC, WorkManager aggiunge `ACCESS_NETWORK_STATE`, `WAKE_LOCK` e `FOREGROUND_SERVICE`. Nessuno dà accesso a internet: `INTERNET` non c'è.
 - **2026-11-25 · Firma v2.** Con `minSdk` 33 basta lo schema v2, che è quello applicato dalla build.
+- **2027-01-02 · APK nel repository.** Su richiesta di Davide, l'APK firmato e `LEGGIMI.txt` entrano in git, in `dist/`, così la versione installabile sta accanto al codice. È un'eccezione alla regola "non committare `dist/`": tutto il resto di `dist/`, il keystore e `keystore.properties` restano esclusi.

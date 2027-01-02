@@ -1,0 +1,94 @@
+MyGarage 1.0.0 - Come installarlo e conservarlo
+================================================
+
+Nella cartella dist ci sono due file:
+- MyGarage-v1.0.0.apk   l'app
+- LEGGIMI.txt           questo file
+
+Serve Android 13 o successivo. Non servono account, internet o Google Play.
+
+
+1. INSTALLARE DAL TELEFONO
+--------------------------
+1. Copia MyGarage-v1.0.0.apk sul telefono (cavo USB, cartella Download).
+2. Apri l'app File (o Gestione file) e tocca l'APK.
+3. La prima volta Android chiede di consentire l'installazione da quell'app:
+   tocca Impostazioni, attiva "Consenti da questa origine", torna indietro.
+4. Tocca Installa. Se Play Protect avvisa che non conosce l'app, scegli
+   "Altri dettagli" e poi "Installa comunque".
+5. Al primo avvio concedi le notifiche e l'esclusione dalla batteria.
+
+Sul telefono con LineageOS la procedura è la stessa, senza il passo di Play Protect.
+
+
+2. SE L'INSTALLAZIONE VIENE BLOCCATA: CON IL CAVO
+-------------------------------------------------
+1. Sul telefono: Impostazioni, Informazioni sul telefono, Versione: tocca 7 volte
+   "Numero build" per attivare le Opzioni sviluppatore.
+2. Nelle Opzioni sviluppatore attiva "Debug USB".
+3. Collega il telefono al PC e accetta la richiesta che compare sullo schermo.
+4. Su Windows, da PowerShell nella cartella dist:
+
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r MyGarage-v1.0.0.apk
+
+5. Deve comparire "Success". Poi puoi disattivare il Debug USB.
+
+
+3. BATTERIA SU ONEPLUS / OXYGENOS (IMPORTANTE)
+----------------------------------------------
+OxygenOS spegne spesso le app in sottofondo: se non escludi MyGarage, i promemoria
+possono arrivare tardi o non arrivare. L'app lavora pochi secondi al giorno.
+
+1. In MyGarage: Impostazioni, Affidabilità notifiche, "Escludi dall'ottimizzazione"
+   e conferma. Tutte e tre le righe devono essere verdi.
+2. Nelle impostazioni del telefono: Batteria, Ottimizzazione batteria, MyGarage,
+   "Non ottimizzare". Il percorso può cambiare un po' con la versione: si arriva anche
+   da App, Gestione app, MyGarage, Utilizzo batteria.
+3. Se c'è la voce "Avvio automatico", attivala per MyGarage.
+4. Torna in MyGarage e tocca "Invia notifica di prova".
+5. Non chiudere MyGarage con "Arresto forzato": Android cancella i suoi promemoria
+   finché non riapri l'app.
+
+Dopo un riavvio del telefono i promemoria si riprogrammano da soli.
+
+
+4. KEYSTORE E PASSWORD: FANNE SUBITO UNA COPIA
+----------------------------------------------
+L'app è firmata con una chiave personale. Servono due file, entrambi sul PC:
+
+- il keystore:    C:\Users\dadev\.mygarage\mygarage-release.jks
+- le password:    keystore.properties, nella cartella del progetto MyGarage
+
+Copiali insieme in un posto sicuro fuori dal PC (chiavetta, gestore di password).
+Non finiscono su GitHub: sono esclusi apposta.
+
+Perché: Android accetta un aggiornamento solo se ha la stessa firma. Se perdi questi
+file, per installare una versione nuova dovrai disinstallare quella vecchia, e
+disinstallare cancella i dati. In quel caso esporta prima i dati (punto 5).
+
+
+5. BACKUP E TRASLOCO SU UN TELEFONO NUOVO
+-----------------------------------------
+I dati stanno solo sul telefono: il backup di Google non li comprende.
+
+Backup:
+1. Impostazioni, Backup e trasloco, "Esporta dati".
+2. Scegli dove salvare lo ZIP (per esempio Download o una chiavetta).
+3. Copialo fuori dal telefono. Se passano più di 60 giorni, il Garage te lo ricorda.
+
+Nello ZIP ci sono tabelle CSV che si aprono con Excel e la cartella degli allegati.
+
+Trasloco:
+1. Esporta i dati dal telefono vecchio e copia lo ZIP su quello nuovo.
+2. Installa MyGarage sul telefono nuovo.
+3. Al primo avvio scegli "Importa un backup", oppure Impostazioni,
+   Backup e trasloco, "Importa dati". Controlla il riepilogo e conferma.
+
+Attenzione: l'import sostituisce i dati presenti. Prima l'app ne salva una copia di
+sicurezza (restano le ultime 3, si ripristinano dalla stessa schermata).
+
+
+6. AGGIORNARE L'APP IN FUTURO
+-----------------------------
+Installa il nuovo APK sopra quello vecchio, senza disinstallare: i dati restano.
+Per prudenza fai prima un export.

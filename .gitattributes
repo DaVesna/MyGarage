@@ -5,3 +5,5 @@ gradlew text eol=lf
 *.ttf binary
 *.webp binary
 *.png binary
+*.apk binary
+dist/LEGGIMI.txt text eol=crlf
