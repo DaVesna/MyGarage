@@ -7,7 +7,9 @@ keystore.properties
 *.keystore
 /build
 /app/build
-/dist
+/dist/*
+!/dist/MyGarage-v*.apk
+!/dist/LEGGIMI.txt
 /tmp
 .idea/
 .DS_Store
